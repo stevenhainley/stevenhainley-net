@@ -301,11 +301,13 @@ h2{font-family:var(--display);font-weight:400;font-size:clamp(44px,6vw,78px);lin
 @media(max-width:960px){.stage-card{position:static}}
 
 .stage-visual{
-  position:relative;min-height:260px;
+  position:relative;min-height:280px;
   background:radial-gradient(520px 260px at 50% 45%,rgba(198,255,61,.07),transparent 72%),#06090f;
   border-bottom:1px solid var(--line);
   display:flex;align-items:center;justify-content:center;padding:24px;overflow:hidden;
 }
+.stage-visual.stage-eye{padding:0;height:310px}
+.stage-visual .eagle-eye-ultra-canvas{width:100%;height:100%;display:block}
 .stage-art{width:100%;max-width:520px;height:auto;display:block}
 
 /* Animated SVG Stage Accents */
@@ -959,6 +961,7 @@ footer a:hover{color:var(--fg)}
 
 <footer><span>© 2026 Steven Hainley</span> · WPI Cybersecurity '29 · <a href="https://shindustries.co/" target="_blank" rel="noopener noreferrer">sh. industries</a></footer>
 
+<script src="assets/eagle-eye-ultra.js"></script>
 <script>
 (()=>{
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1219,7 +1222,7 @@ if(fl){
       kind:'Public Wi-Fi & VPN Check',
       techKind:'C++20 · CVE-2024-3661',
       plainKicker:'Free App for Mac & Linux',
-      techKicker:'v0.1.0 · 98.6% C++20 · Open-Source (MIT License)',
+      techKicker:'v0.2.0 · 98.6% C++20 · Open-Source (MIT License)',
       plainDesc:'Joining airport, hotel, or coffee-shop Wi-Fi? FrameEagle checks the network in under a second, gives it a 0–100 honesty score, and tells you in one plain sentence if someone is snooping or sneaking around your active VPN.',
       techDesc:'Engineered in 98.6% C++20 (libpcap + BSD PF_ROUTE kernel sockets, ASan/UBSan clean) to score untrusted Wi-Fi from 0 to 100 in 600 ms without root—catching silent VPN-decloaking routes, IPv6 DNS takeovers, TLS inspection proxies, and rogue USB-C network docks.',
       plainChips:['0–100 Safety Score','1-Second Check','Catches VPN Bypass Tricks','100% Private'],
@@ -1405,7 +1408,9 @@ if(fl){
     }).join('');
   }
 
+  let activeEagleInst=null;
   function unmountMedia(){
+    if(activeEagleInst){activeEagleInst.stop();activeEagleInst=null;}
     if(!mountedMedia)return;
     if(mountedMedia.dataset.for==='badusb')uClear();
     const v=mountedMedia.querySelector('video');if(v)v.pause();
@@ -1467,8 +1472,14 @@ if(fl){
       </div>
     `;
 
-    // Mount rich visual media if available (BadUSB interactive laptop, Homelab photo, Archive triptych, or DuckyGuard screenshots in tech mode / directly)
-    if(proj.id==='badusb'||proj.id==='homelab'||proj.id==='archive'||proj.id==='duckyguard'){
+    // Mount rich visual media if available (FrameEagle 3D ASCII eye, BadUSB interactive laptop, Homelab photo, Archive triptych, or DuckyGuard screenshots)
+    if(proj.id==='frameeagle'&&window.EagleEyeUltra){
+      const slot=stageEl.querySelector('.stage-visual');
+      if(slot){
+        slot.classList.add('stage-eye');
+        activeEagleInst=window.EagleEyeUltra.mount(slot,{mode:'trusted'});
+      }
+    }else if(proj.id==='badusb'||proj.id==='homelab'||proj.id==='archive'||proj.id==='duckyguard'){
       mountMedia(proj.id);
     }
 
