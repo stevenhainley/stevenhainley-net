@@ -3,560 +3,417 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Steven Hainley | Systems &amp; Endpoint Security (WPI '29 &middot; sh. industries)</title>
-<meta name="description" content="Steven Hainley: Cybersecurity (BS) student at WPI, Class of 2029, and Founder at sh. industries. C++20 network security (FrameEagle), macOS endpoint defense (DuckyGuard 2.2), libpcap/POSIX systems, and hardware security. U.S. Citizen open to Summer 2027 internships.">
+<script>
+(function(){
+  try {
+    var p = new URLSearchParams(window.location.search || '');
+    var q = (p.get('view') || p.get('mode') || '').toLowerCase();
+    var m = sessionStorage.getItem('sh_net_mode');
+    if (q === 'recruiter' || q === 'tech' || q === 'engineer' || q === 'spec') {
+      document.documentElement.classList.add('tech-mode');
+      sessionStorage.setItem('sh_net_mode', 'tech');
+    } else if (q === 'plain' || q === 'everyday' || q === 'human') {
+      sessionStorage.setItem('sh_net_mode', 'plain');
+    } else if (m === 'tech') {
+      document.documentElement.classList.add('tech-mode');
+    }
+  } catch (e) {}
+})();
+</script>
+<title>Steven Hainley · Security Software &amp; Product Builder (WPI '29 · sh. industries)</title>
+<meta name="description" content="Steven Hainley: Cybersecurity student at Worcester Polytechnic Institute ('29) and founder of sh. industries. Builder of DuckyGuard and FrameEagle—free, open-source Mac security tools.">
 <link rel="canonical" href="https://stevenhainley.net/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://stevenhainley.net/">
-<meta property="og:title" content="Steven Hainley | Systems &amp; Endpoint Security (WPI '29 &middot; sh. industries)">
-<meta property="og:description" content="C/C++20 network dissectors (FrameEagle, WireView), macOS BadUSB defense (DuckyGuard 2.2), POSIX TCP servers, and hardware security. WPI Cybersecurity '29.">
+<meta property="og:title" content="Steven Hainley · Security Software &amp; Product Builder">
+<meta property="og:description" content="Founder of sh. industries &amp; WPI Cybersecurity '29. Building practical, open-source security software for everyday laptops—from DuckyGuard to FrameEagle.">
 <meta property="og:image" content="https://stevenhainley.net/assets/steven-headshot.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Steven Hainley | Systems &amp; Endpoint Security (WPI '29 &middot; sh. industries)">
-<meta name="twitter:description" content="C/C++20 network dissectors (FrameEagle, WireView), macOS BadUSB defense (DuckyGuard 2.2), POSIX TCP servers, and hardware security.">
+<meta name="twitter:title" content="Steven Hainley · Security Software &amp; Product Builder">
+<meta name="twitter:description" content="Founder of sh. industries &amp; WPI Cybersecurity '29. Building practical, open-source security software for everyday laptops.">
 <meta name="twitter:image" content="https://stevenhainley.net/assets/steven-headshot.jpg">
 <link rel="icon" href="assets/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
 <link rel="apple-touch-icon" href="assets/favicon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Steven Hainley","url":"https://stevenhainley.net/","image":"https://stevenhainley.net/assets/steven-headshot.jpg","jobTitle":"Cybersecurity Student at WPI & Founder at sh. industries","alumniOf":{"@type":"CollegeOrUniversity","name":"Worcester Polytechnic Institute"},"sameAs":["https://www.linkedin.com/in/steven-hainley-836262268/","https://github.com/stevenhainley","https://shindustries.co/"]}</script>
 <style>
 :root{
-  --void:#05070b; --void-2:#070a10; --xray:#0b0d12; --panel:#0b1018; --panel-2:#0e1522; --panel-3:#141d2e;
-  --line:rgba(255,255,255,.08); --line-strong:rgba(255,255,255,.16);
-  --fg:#eef2f7; --fg-dim:#9aa7b8; --fg-mute:#647182;
-  --lime:#c6ff3d; --mint:#3ddc84; --cyan:#38bdf8; --amber:#ff8a1f; --orange:#ff9f43; --gold:#ffbd2e; --red:#ff453a;
-  --ink:#05070b; --paper:#f4f2ea; --term:#06090e;
+  --void:#06080d;
+  --void-2:#090c13;
+  --panel:#0d121c;
+  --panel-2:#121927;
+  --line:rgba(255,255,255,.08);
+  --line-strong:rgba(255,255,255,.15);
+  --fg:#f2f4f8;
+  --fg-dim:#9ba6b8;
+  --fg-mute:#687487;
+  --lime:#c6ff3d;
+  --mint:#3ddc84;
+  --cyan:#38bdf8;
+  --amber:#ff9f43;
+  --gold:#ffd43f;
+  --red:#ff453a;
+  --ink:#070a03;
   --display:'Anton',Impact,sans-serif;
   --body:'Space Grotesk',system-ui,-apple-system,sans-serif;
   --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;background:var(--void)}
-body{background:var(--void);color:var(--fg);font-family:var(--body);font-size:16.5px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;background:var(--void);scroll-padding-top:80px}
+body{background:var(--void);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.62;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 img,video{max-width:100%;display:block}
 a{color:inherit}
 button{font-family:inherit}
-.wrap{max-width:1220px;margin:0 auto;padding:0 24px}
-@media(max-width:600px){.wrap{padding:0 16px}}
-.mono{font-family:var(--mono)}
-.skip{position:absolute;left:-9999px;top:0}.skip:focus{left:14px;top:14px;z-index:200;background:var(--lime);color:var(--ink);padding:8px 14px;font-family:var(--mono);font-size:12px;font-weight:700;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+@media(max-width:600px){.wrap{padding:0 18px}}
+.skip{position:absolute;left:-9999px;top:0}.skip:focus{left:14px;top:14px;z-index:200;background:var(--lime);color:var(--ink);padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;text-decoration:none}
 :focus-visible{outline:2px solid var(--lime);outline-offset:3px}
 
-/* VOLUMETRIC CURSOR SPOTLIGHT */
+/* Dual-Mode Visibility Helpers */
+html:not(.tech-mode) .vm-tech{display:none!important}
+html.tech-mode .vm-plain{display:none!important}
+
+/* Ambient Cursor Spotlight */
 .cursor-glow{
   position:fixed;inset:0;pointer-events:none;z-index:1;
-  background:radial-gradient(680px circle at var(--mx,50%) var(--my,22%),rgba(198,255,61,.048),rgba(56,189,248,.026) 40%,transparent 72%);
+  background:radial-gradient(720px circle at var(--mx,50%) var(--my,20%),rgba(198,255,61,.042),rgba(56,189,248,.02) 42%,transparent 72%);
   transition:opacity .35s ease;
 }
 @media(prefers-reduced-motion:reduce),(pointer:coarse){.cursor-glow{display:none}}
 
-/* SURGICAL BUTTONS */
+/* Buttons */
 .btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:10px;
-  padding:13px 20px;border-radius:6px;border:1px solid rgba(198,255,61,.55);
-  background:var(--lime);color:var(--ink);font-family:var(--mono);font-size:12px;font-weight:700;
-  letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer;
-  box-shadow:0 0 0 1px rgba(0,0,0,.6),0 10px 28px rgba(198,255,61,.14);
-  transition:transform .16s ease,box-shadow .16s ease,background-color .16s ease,border-color .16s ease;
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:13px 24px;border-radius:999px;border:1px solid var(--lime);
+  background:var(--lime);color:var(--ink);font-family:var(--body);font-size:15px;font-weight:600;
+  letter-spacing:-.01em;text-decoration:none;cursor:pointer;
+  box-shadow:0 10px 30px rgba(198,255,61,.14);
+  transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease,border-color .18s ease;
 }
-.btn:hover{transform:translateY(-2px);background:#d6ff66;box-shadow:0 0 0 1px rgba(0,0,0,.6),0 14px 34px rgba(198,255,61,.24)}
+.btn:hover{transform:translateY(-2px);background:#d5ff66;box-shadow:0 14px 36px rgba(198,255,61,.24)}
 .btn:active{transform:translateY(0)}
 .btn.ghost{
-  background:rgba(14,21,34,.85);color:var(--fg);border:1px solid var(--line-strong);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 8px 24px rgba(0,0,0,.35);
+  background:rgba(255,255,255,.04);color:var(--fg);border:1px solid var(--line-strong);
+  box-shadow:none;
 }
-.btn.ghost:hover{background:var(--panel-3);border-color:rgba(198,255,61,.45);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 12px 28px rgba(0,0,0,.5)}
+.btn.ghost:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.32);color:#fff}
 
-/* STICKY NAV */
-nav{
+/* Sticky Header + Mode Switch */
+nav.topnav{
   position:sticky;top:0;z-index:60;
-  background:rgba(5,7,11,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  background:rgba(6,8,13,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
   border-bottom:1px solid var(--line);
 }
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:14px}
-.logo{display:inline-flex;align-items:center;gap:9px;text-decoration:none;min-width:0}
-.logo .shl{height:15px;width:auto;color:var(--fg);flex:none}
-.logo-text{font-family:var(--display);font-size:20px;letter-spacing:1px;text-transform:uppercase;color:var(--fg);white-space:nowrap}
-.logo-node{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--fg-mute);border-left:1px solid var(--line-strong);padding-left:10px;white-space:nowrap}
-@media(max-width:520px){.logo-node{display:none}.logo-text{font-size:17px;letter-spacing:.6px}}
-nav ul{display:flex;gap:24px;list-style:none}
-nav ul a{
-  font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
-  color:var(--fg-dim);text-decoration:none;transition:color .15s;white-space:nowrap;
+nav.topnav .wrap{display:flex;align-items:center;justify-content:space-between;min-height:66px;gap:14px}
+.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
+.logo .shl{height:16px;width:auto;color:var(--fg);flex:none}
+.logo-text{font-weight:700;font-size:16px;letter-spacing:-.02em;color:var(--fg);white-space:nowrap}
+@media(max-width:480px){.logo-text{display:none}}
+
+.nav-links{display:flex;gap:26px;list-style:none}
+.nav-links a{
+  font-size:14.5px;font-weight:500;color:var(--fg-dim);text-decoration:none;
+  transition:color .16s ease;white-space:nowrap;
 }
-nav ul a span{color:var(--fg-mute);margin-right:4px}
-nav ul a:hover{color:var(--lime)}
-.nav-right{display:flex;align-items:center;gap:8px;flex:none}
-.nav-btn{padding:8px 13px;font-size:11px;white-space:nowrap}
+.nav-links a:hover{color:var(--fg)}
+
+.nav-right{display:flex;align-items:center;gap:10px;flex:none}
+.mode-switch{
+  display:inline-flex;align-items:center;padding:3px;border-radius:999px;
+  background:rgba(255,255,255,.05);border:1px solid var(--line-strong);gap:2px;
+}
+.mode-btn{
+  appearance:none;border:0;background:transparent;color:var(--fg-dim);
+  font-size:12.5px;font-weight:500;line-height:1;padding:7px 12px;border-radius:999px;
+  cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+  transition:background .16s ease,color .16s ease,box-shadow .16s ease;
+}
+.mode-btn:hover{color:var(--fg)}
+.mode-btn[aria-pressed="true"]{background:var(--fg);color:var(--void);font-weight:600}
+html.tech-mode .mode-btn[data-set-mode="tech"][aria-pressed="true"]{
+  background:var(--lime);color:var(--ink);box-shadow:0 0 20px rgba(198,255,61,.28);
+}
+.mode-dot{width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 8px var(--lime)}
+html.tech-mode .mode-btn[data-set-mode="tech"] .mode-dot{background:var(--ink);box-shadow:none}
+@media(max-width:640px){.mode-btn{font-size:11.5px;padding:6px 9px}.mode-hide-sm{display:none}}
+
+.nav-resume{padding:8px 16px;font-size:13.5px}
+@media(max-width:760px){.nav-resume{display:none}}
+
 .nav-toggle{
-  display:none;align-items:center;gap:6px;background:var(--panel);color:var(--fg-dim);
-  border:1px solid var(--line-strong);border-radius:6px;padding:7px 10px;
-  font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;cursor:pointer;white-space:nowrap;
+  display:none;align-items:center;background:rgba(255,255,255,.05);color:var(--fg);
+  border:1px solid var(--line-strong);border-radius:999px;padding:7px 13px;
+  font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;
 }
-@media(max-width:440px){.nav-btn{padding:7px 9px;font-size:10px;letter-spacing:.05em}.nav-toggle{padding:6px 8px;font-size:10px}}
-.nav-toggle:hover{color:var(--lime);border-color:rgba(198,255,61,.4)}
 .nav-drawer{
-  display:none;background:rgba(7,10,16,.97);border-bottom:1px solid var(--line-strong);
-  padding:12px 16px 16px;
+  display:none;background:rgba(9,12,19,.98);border-bottom:1px solid var(--line-strong);
+  padding:14px 18px 18px;
 }
 .nav-drawer.open{display:grid;gap:8px}
 .nav-drawer a{
-  font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;
-  color:var(--fg-dim);text-decoration:none;padding:9px 10px;border:1px solid var(--line);
-  border-radius:6px;background:var(--panel);
+  font-size:15px;font-weight:500;color:var(--fg-dim);text-decoration:none;
+  padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);
 }
-.nav-drawer a:hover{color:var(--lime);border-color:rgba(198,255,61,.4)}
-@media(max-width:860px){nav ul{display:none}.nav-toggle{display:inline-flex}}
-@media(min-width:861px){.nav-drawer{display:none!important}}
+.nav-drawer a:hover{color:var(--fg);border-color:var(--line-strong)}
+@media(max-width:900px){.nav-links{display:none}.nav-toggle{display:inline-flex}}
+@media(min-width:901px){.nav-drawer{display:none!important}}
 
 main,footer{position:relative;z-index:2}
 
-/* HERO */
+/* ---------- Hero ---------- */
 .hero{
-  position:relative;padding:54px 0 76px;overflow:hidden;
-  background:radial-gradient(1200px 620px at 78% 18%,rgba(56,189,248,.055),transparent 62%),
-             radial-gradient(900px 520px at 14% 72%,rgba(198,255,61,.04),transparent 60%),
-             var(--void);
-}
-.hero::before{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
-  background-size:56px 56px;
-  mask-image:radial-gradient(ellipse 85% 78% at 62% 40%,#000 15%,transparent 85%);
+  position:relative;padding:clamp(56px,7vw,96px) 0 clamp(68px,8vw,112px);overflow:hidden;
+  background:
+    radial-gradient(960px 540px at 80% 16%,rgba(198,255,61,.05),transparent 65%),
+    radial-gradient(820px 500px at 12% 76%,rgba(56,189,248,.04),transparent 62%),
+    var(--void);
+  border-bottom:1px solid var(--line);
 }
 #hero-canvas{
   position:absolute;inset:0;width:100%;height:100%;
-  opacity:.16;pointer-events:none;
-  mask-image:linear-gradient(180deg,#000 0%,#000 72%,transparent 100%);
+  opacity:.12;pointer-events:none;
+  mask-image:linear-gradient(180deg,#000 0%,#000 68%,transparent 100%);
 }
-.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.95fr);gap:44px;align-items:center}
-@media(max-width:920px){.hero{padding:40px 0 60px}.hero .wrap{grid-template-columns:1fr;gap:34px}}
+.hero-grid{
+  position:relative;z-index:2;
+  display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr);gap:56px;align-items:center;
+}
+@media(max-width:920px){.hero-grid{grid-template-columns:1fr;gap:40px}}
 
-.hud-strip{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:20px}
-.tag-pill{
-  display:inline-flex;align-items:center;gap:8px;padding:6px 11px;border-radius:4px;
-  background:rgba(11,16,24,.9);border:1px solid var(--line-strong);
-  font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--fg-dim);
+.status-pill{
+  display:inline-flex;align-items:center;gap:9px;padding:7px 14px 7px 10px;border-radius:999px;
+  background:rgba(255,255,255,.045);border:1px solid var(--line-strong);
+  font-size:13px;font-weight:500;color:var(--fg-dim);margin-bottom:24px;
 }
-.tag-pill.live{border-color:rgba(61,220,132,.32);color:#d7fbe6;background:rgba(10,24,18,.78)}
-.tag-pill .dot{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px var(--mint);animation:pulse 2s ease-in-out infinite}
-.tag-pill.accent{color:var(--lime);border-color:rgba(198,255,61,.28)}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.status-pill .dot{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime);animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.38}}
 
 h1{
   font-family:var(--display);font-weight:400;
-  font-size:clamp(58px,11.2vw,152px);line-height:.88;
-  text-transform:uppercase;letter-spacing:.015em;color:var(--fg);
-  text-shadow:0 2px 0 #0a0f17,0 18px 40px rgba(0,0,0,.78);
-  --mag-radius:185;--mag-push:18;--mag-stretch:.10;
+  font-size:clamp(64px,10.8vw,144px);line-height:.88;
+  text-transform:uppercase;letter-spacing:.012em;color:var(--fg);
+  --mag-radius:185;--mag-push:16;--mag-stretch:.09;
 }
-h1 .o{color:var(--lime);text-shadow:0 0 28px rgba(198,255,61,.22),0 2px 0 #0a0f17}
-h1 .dot{color:var(--lime);text-shadow:0 0 24px rgba(198,255,61,.32);animation:dotblink 2.6s steps(2,end) infinite}
+h1 .o{color:var(--lime);text-shadow:0 0 28px rgba(198,255,61,.20)}
+h1 .dot{color:var(--lime)}
 h1 .ch{display:inline-block;will-change:transform;transform-origin:50% 85%}
-@keyframes dotblink{0%,72%{opacity:1}73%,100%{opacity:.4}}
-@media(prefers-reduced-motion:reduce){h1 .dot{animation:none}h1 .ch{transform:none!important}}
+@media(prefers-reduced-motion:reduce){h1 .ch{transform:none!important}}
 
-.hero p.lead{font-size:18.5px;max-width:575px;margin:24px 0 28px;color:var(--fg-dim)}
-.hero p.lead strong{color:var(--fg);font-weight:600}
-.hero .ctas{display:flex;flex-wrap:wrap;gap:14px}
-.hero-micro{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:24px;padding-top:18px;border-top:1px solid var(--line);font-family:var(--mono);font-size:11px;color:var(--fg-mute);letter-spacing:.05em}
-.hero-micro span b{color:var(--fg-dim);font-weight:500}
-.hero-micro a{color:var(--fg);text-decoration:underline;text-decoration-color:rgba(198,255,61,.45);text-underline-offset:3px}
-.hero-micro a:hover{color:var(--lime)}
+.hero-lead{font-size:clamp(18px,1.45vw,20.5px);line-height:1.6;max-width:54ch;margin:26px 0 30px;color:var(--fg-dim)}
+.hero-lead strong{color:var(--fg);font-weight:600}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px}
 
-/* HERO OPERATOR SPECIMEN */
-.specimen{
-  position:relative;justify-self:end;width:min(416px,100%);
-  background:linear-gradient(165deg,rgba(14,21,34,.96),rgba(8,12,19,.98));
-  border:1px solid var(--line-strong);border-radius:10px;overflow:hidden;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 26px 70px rgba(0,0,0,.68);
+.hero-mode-note{
+  margin-top:20px;display:inline-flex;flex-wrap:wrap;align-items:center;gap:7px;
+  font-size:13.5px;color:var(--fg-mute);
 }
-@media(max-width:920px){.specimen{justify-self:center;width:min(430px,100%)}}
-.spec-head{
+.hero-mode-link{
+  appearance:none;border:0;background:transparent;padding:0;
+  font:inherit;font-weight:600;color:var(--lime);text-decoration:underline;text-underline-offset:3px;cursor:pointer;
+}
+.hero-mode-link:hover{color:#e0ff88}
+
+.hero-meta{
+  display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:32px;padding-top:22px;
+  border-top:1px solid var(--line);font-size:14px;color:var(--fg-mute);
+}
+.hero-meta a{color:var(--fg);text-decoration:underline;text-decoration-color:rgba(198,255,61,.45);text-underline-offset:3px}
+.hero-meta a:hover{color:var(--lime)}
+
+/* Minimalist Editorial Portrait Card (Zero Sci-Fi Clutter) */
+.portrait-card{
+  justify-self:end;width:min(390px,100%);
+  border-radius:22px;overflow:hidden;
+  background:#07090e;
+  border:1px solid rgba(255,255,255,.11);
+  box-shadow:0 32px 80px rgba(0,0,0,.65);
+}
+@media(max-width:920px){.portrait-card{justify-self:start;width:min(360px,100%)}}
+.portrait-frame{position:relative;aspect-ratio:396/445;overflow:hidden;background:#07090e}
+.portrait-frame picture{display:block;width:100%;height:100%}
+.portrait-frame img{
+  width:100%;height:100%;object-fit:cover;object-position:50% 38%;
+  transition:transform .7s cubic-bezier(.2,.8,.2,1);
+}
+.portrait-card:hover .portrait-frame img{transform:scale(1.02)}
+.portrait-caption{
+  padding:15px 18px;background:rgba(10,14,22,.92);border-top:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.portrait-caption b{display:block;font-size:14.5px;font-weight:600;color:var(--fg)}
+.portrait-caption span{display:block;font-size:12.5px;color:var(--fg-mute);margin-top:1px}
+.portrait-loc{font-size:12.5px;color:var(--fg-dim);white-space:nowrap}
+
+/* ---------- Generic Section Rhythm ---------- */
+section{padding:clamp(84px,10vw,132px) 0;position:relative}
+.eyebrow{font-size:12.5px;font-weight:600;letter-spacing:.09em;color:var(--lime);text-transform:uppercase;margin-bottom:14px}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(44px,6vw,78px);line-height:.94;text-transform:uppercase;letter-spacing:.012em;margin-bottom:16px;color:var(--fg)}
+.sec-sub{max-width:58ch;font-size:18px;line-height:1.6;color:var(--fg-dim)}
+
+/* ---------- Selected Work: Awwwards Split Stage (#select) ---------- */
+.work-sec{background:linear-gradient(180deg,var(--void) 0%,var(--void-2) 100%);border-bottom:1px solid var(--line)}
+.work-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:48px}
+
+.split-stage{
+  display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:48px;align-items:start;
+}
+@media(max-width:960px){.split-stage{grid-template-columns:1fr;gap:32px}}
+
+/* Left: Clean Sculptural Editorial Index */
+.work-index{border-top:1px solid var(--line)}
+.work-row{
+  width:100%;appearance:none;background:transparent;border:0;border-bottom:1px solid var(--line);
+  padding:20px 8px;text-align:left;cursor:pointer;color:var(--fg-dim);
+  display:flex;align-items:baseline;justify-content:space-between;gap:16px;
+  transition:padding-left .22s cubic-bezier(.2,.8,.2,1),color .18s ease,border-color .18s ease;
+}
+.work-row:hover{color:var(--fg);padding-left:16px}
+.work-row[aria-selected="true"]{
+  color:var(--fg);padding-left:18px;border-bottom-color:rgba(198,255,61,.45);
+}
+.work-row-main{display:flex;align-items:center;gap:12px;min-width:0}
+.work-pip{
+  width:8px;height:8px;border-radius:50%;background:transparent;border:1.5px solid var(--fg-mute);
+  flex:none;transition:background .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.work-row[aria-selected="true"] .work-pip{
+  background:var(--lime);border-color:var(--lime);box-shadow:0 0 12px rgba(198,255,61,.75);
+}
+.work-title{
+  font-size:clamp(21px,2.2vw,27px);font-weight:600;letter-spacing:-.02em;line-height:1.15;
+}
+.work-kind{
+  font-size:13px;color:var(--fg-mute);white-space:nowrap;flex:none;
+  transition:color .18s ease;
+}
+.work-row[aria-selected="true"] .work-kind{color:var(--lime)}
+@media(max-width:520px){.work-kind{font-size:12px}.work-row{padding:16px 4px}}
+
+/* Right: Sticky Full-Bleed Live Showcase Stage */
+.stage-card{
+  position:sticky;top:90px;
+  border-radius:26px;overflow:hidden;
+  background:linear-gradient(170deg,rgba(16,22,34,.92),rgba(9,12,19,.98));
+  border:1px solid var(--line-strong);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 32px 80px rgba(0,0,0,.62);
+}
+@media(max-width:960px){.stage-card{position:static}}
+
+.stage-visual{
+  position:relative;min-height:260px;
+  background:radial-gradient(520px 260px at 50% 45%,rgba(198,255,61,.07),transparent 72%),#06090f;
+  border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;padding:24px;overflow:hidden;
+}
+.stage-art{width:100%;max-width:520px;height:auto;display:block}
+
+/* Animated SVG Stage Accents */
+.pulse-ring{transform-origin:center;animation:ringPulse 3.2s ease-out infinite}
+.pulse-ring.d2{animation-delay:1.6s}
+@keyframes ringPulse{0%{transform:scale(.75);opacity:.75}100%{transform:scale(1.45);opacity:0}}
+.flow-line{stroke-dasharray:8 14;animation:dashFlow 1.8s linear infinite}
+@keyframes dashFlow{to{stroke-dashoffset:-44}}
+
+.stage-body{padding:clamp(26px,3.2vw,38px)}
+.stage-kicker{font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--lime);margin-bottom:8px}
+.stage-body h3{font-size:clamp(28px,3.2vw,38px);font-weight:700;letter-spacing:-.025em;line-height:1.08;color:var(--fg);margin-bottom:14px}
+.stage-desc{font-size:17px;line-height:1.62;color:#d5deea;max-width:54ch}
+
+.stage-highlights{
+  display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;
+}
+.stage-chip{
+  padding:6px 12px;border-radius:999px;
+  background:rgba(255,255,255,.045);border:1px solid var(--line-strong);
+  font-size:13px;font-weight:500;color:var(--fg-dim);
+}
+html.tech-mode .stage-chip{font-family:var(--mono);font-size:12px;color:#dce7f5}
+
+.stage-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:24px}
+.stage-btn{
+  display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:999px;
+  font-size:14.5px;font-weight:600;text-decoration:none;
+  background:var(--lime);color:var(--ink);border:1px solid var(--lime);
+  transition:transform .16s ease,background .16s ease;
+}
+.stage-btn:hover{transform:translateY(-1px);background:#d6ff66}
+.stage-btn.alt{background:transparent;color:var(--fg);border-color:var(--line-strong)}
+.stage-btn.alt:hover{border-color:var(--fg);background:rgba(255,255,255,.05)}
+
+/* Expandable Technical & Recruiter Specs Drawer inside Stage */
+.tech-drawer{
+  margin-top:24px;border-radius:16px;
+  border:1px solid var(--line-strong);background:rgba(5,7,12,.68);overflow:hidden;
+}
+.tech-drawer > summary{
+  list-style:none;cursor:pointer;padding:13px 16px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  font-size:13.5px;font-weight:600;color:var(--fg-dim);user-select:none;
+  transition:background .15s ease,color .15s ease;
+}
+.tech-drawer > summary::-webkit-details-marker{display:none}
+.tech-drawer > summary:hover{background:rgba(255,255,255,.04);color:var(--fg)}
+.tech-drawer > summary::after{
+  content:"Show specs";font-family:var(--mono);font-size:11px;font-weight:500;
+  color:var(--lime);padding:4px 10px;border-radius:999px;
+  background:rgba(198,255,61,.09);border:1px solid rgba(198,255,61,.25);
+}
+.tech-drawer[open] > summary{border-bottom:1px solid var(--line);color:var(--lime)}
+.tech-drawer[open] > summary::after{content:"Hide specs"}
+
+.tech-drawer-in{padding:16px 18px;display:grid;gap:14px}
+.tech-stack-line{font-family:var(--mono);font-size:12px;color:var(--cyan)}
+.tech-points{list-style:none;display:grid;gap:9px;font-size:14.2px;line-height:1.56;color:var(--fg-dim)}
+.tech-points li{padding-left:16px;position:relative}
+.tech-points li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--lime)}
+.tech-points b{color:var(--fg);font-weight:600}
+.tech-points code{font-family:var(--mono);font-size:12px;color:#dce7f5;background:rgba(255,255,255,.06);padding:1px 5px;border-radius:4px}
+
+.tech-brew{
   display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding:10px 14px;background:rgba(5,7,11,.78);border-bottom:1px solid var(--line);
-  font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;color:var(--fg-dim);
+  padding:9px 12px;border-radius:10px;background:#06090f;border:1px solid rgba(198,255,61,.28);
+  font-family:var(--mono);font-size:12px;
 }
-.spec-head .id{display:inline-flex;align-items:center;gap:8px;color:var(--fg)}
-.spec-head .id i{width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 8px var(--lime)}
-.spec-head .loc{color:var(--fg-mute)}
-.spec-view{position:relative;aspect-ratio:396/445;background:#080c13;overflow:hidden}
-.spec-view picture{display:block;width:100%;height:100%}
-.spec-view img{
-  width:100%;height:100%;object-fit:cover;object-position:50% 42%;
-  filter:contrast(1.04) brightness(1.04) saturate(1.02);
-  transition:transform .6s cubic-bezier(.2,.8,.2,1),filter .4s ease;
+.tech-brew code{color:var(--lime);overflow-x:auto;white-space:nowrap}
+.tech-brew button{
+  flex:none;background:rgba(198,255,61,.12);border:1px solid rgba(198,255,61,.35);
+  border-radius:999px;padding:4px 11px;font-family:var(--body);font-size:12px;font-weight:600;
+  color:var(--lime);cursor:pointer;
 }
-.specimen:hover .spec-view img{transform:scale(1.02);filter:contrast(1.06) brightness(1.07) saturate(1.04)}
-.spec-view::before{
-  content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
-  background:
-    radial-gradient(circle at 50% 40%,transparent 52%,rgba(5,7,11,.56) 100%),
-    linear-gradient(180deg,rgba(5,7,11,.14) 0%,transparent 16%,transparent 72%,rgba(5,7,11,.9) 100%);
-}
-.spec-view::after{
-  content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
-  background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px);
-}
-.reticle{position:absolute;inset:14px;pointer-events:none;z-index:3}
-.reticle span{position:absolute;width:14px;height:14px;border-color:rgba(198,255,61,.55);border-style:solid}
-.reticle span:nth-child(1){top:0;left:0;border-width:1.5px 0 0 1.5px}
-.reticle span:nth-child(2){top:0;right:0;border-width:1.5px 1.5px 0 0}
-.reticle span:nth-child(3){bottom:0;left:0;border-width:0 0 1.5px 1.5px}
-.reticle span:nth-child(4){bottom:0;right:0;border-width:0 1.5px 1.5px 0}
-.spec-badge{
-  position:absolute;top:14px;right:14px;z-index:4;
-  padding:4px 8px;border-radius:3px;background:rgba(5,7,11,.78);
-  border:1px solid rgba(255,255,255,.14);font-family:var(--mono);font-size:9.5px;
-  letter-spacing:.1em;color:var(--cyan);backdrop-filter:blur(6px);
-}
-.spec-overlay{
-  position:absolute;left:12px;right:12px;bottom:10px;z-index:4;
-  padding:9px 11px;border-radius:6px;background:rgba(5,7,11,.84);
-  border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(10px);
-}
-.spec-status-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
-.spec-k{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--fg-mute)}
-.spec-pips{display:flex;gap:4px}
-.spec-pips i{width:12px;height:3px;border-radius:2px;background:rgba(255,255,255,.14);transition:background .25s}
-.spec-pips i.on{background:var(--lime)}
-.spec-line{font-family:var(--mono);font-size:11.5px;font-weight:500;color:var(--lime);letter-spacing:.03em;min-height:1.4em}
-.spec-foot{
-  display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);
-  border-top:1px solid var(--line);
-}
-.spec-cell{background:var(--panel);padding:9px 13px;font-family:var(--mono)}
-.spec-cell small{display:block;font-size:9px;letter-spacing:.1em;color:var(--fg-mute);margin-bottom:2px}
-.spec-cell span{font-size:10.5px;color:var(--fg)}
-.spec-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 14px;background:rgba(5,7,11,.92);border-top:1px solid var(--line)}
-.spec-act{
-  display:inline-flex;align-items:center;justify-content:center;gap:6px;
-  padding:9px 10px;border-radius:4px;border:1px solid var(--line-strong);
-  background:var(--panel-2);color:var(--fg);font-family:var(--mono);font-size:10.5px;
-  letter-spacing:.08em;text-decoration:none;cursor:pointer;transition:border-color .15s,color .15s,background .15s;
-}
-.spec-act:hover{border-color:var(--lime);color:var(--lime);background:var(--panel-3)}
-.spec-act.primary{border-color:rgba(198,255,61,.38);color:var(--lime)}
+.tech-brew button:hover{background:var(--lime);color:var(--ink)}
 
-/* TELEMETRY TICKER */
-.ticker{
-  background:var(--void-2);border-block:1px solid var(--line);
-  overflow:hidden;white-space:nowrap;position:relative;
-  mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+.tech-term{
+  background:#05080d;border:1px solid var(--line);border-radius:10px;
+  padding:12px 14px;font-family:var(--mono);font-size:11px;line-height:1.55;
+  color:#cad6e4;white-space:pre-wrap;word-break:break-word;
 }
-.ticker .track{display:inline-flex;align-items:center;padding:11px 0;animation:tick 36s linear infinite;font-family:var(--mono);font-size:11.5px;letter-spacing:.09em;color:var(--fg-dim)}
-.ticker span{margin-right:34px;display:inline-flex;align-items:center;gap:8px}
-.ticker .idx{color:var(--lime);font-weight:700}
-.ticker .tag{padding:2px 6px;border-radius:3px;border:1px solid var(--line-strong);background:var(--panel);font-size:10px;color:var(--mint)}
-.ticker .tag.amb{color:var(--amber);border-color:rgba(255,138,31,.3)}
-.ticker .tag.cyn{color:var(--cyan);border-color:rgba(56,189,248,.3)}
-.ticker .tag.lim{color:var(--lime);border-color:rgba(198,255,61,.32)}
-@keyframes tick{to{transform:translateX(-50%)}}
-
-/* SECTIONS */
-section{padding:88px 0;position:relative}
-@media(max-width:700px){section{padding:64px 0}}
-.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;color:var(--lime);text-transform:uppercase;margin-bottom:12px}
-h2{font-family:var(--display);font-weight:400;font-size:clamp(42px,6.4vw,84px);line-height:.94;text-transform:uppercase;letter-spacing:.015em;margin-bottom:14px;color:var(--fg)}
-.sub{max-width:680px;font-size:17.5px;color:var(--fg-dim)}
-
-/* 01 // INTERACTIVE ATTACK-SURFACE X-RAY BLUEPRINT (#select) */
-.select{background:linear-gradient(180deg,var(--void) 0%,var(--void-2) 100%);border-bottom:1px solid var(--line)}
-.xr-stage{
-  display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:28px;
-  align-items:start;margin-top:32px;
-}
-@media(max-width:980px){.xr-stage{grid-template-columns:minmax(0,1fr);gap:24px}}
-.xr-left,.xr-right{min-width:0}
-
-/* X-RAY OBSIDIAN GLASS SCHEMATIC PANEL */
-.xr-panel{
-  background:var(--xray);
-  border:1px solid var(--line-strong);border-radius:12px;overflow:hidden;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 26px 68px rgba(0,0,0,.7);
-}
-.xr-head{
-  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;
-  padding:10px 14px;background:rgba(5,7,11,.86);border-bottom:1px solid var(--line);
-  font-family:var(--mono);font-size:10px;letter-spacing:.11em;color:var(--fg-dim);
-}
-.xr-head .xr-live{display:inline-flex;align-items:center;gap:8px;color:var(--fg)}
-.xr-head .xr-live i{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 9px var(--lime);animation:pulse 2.2s ease-in-out infinite}
-.xr-head .xr-coord{color:var(--cyan)}
-
-.xr-canvas{
-  position:relative;background:#0b0d12;
-  background-image:
-    radial-gradient(ellipse 75% 70% at 48% 48%,rgba(56,189,248,.055),transparent 72%),
-    linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
-  background-size:auto,24px 24px,24px 24px;
-  padding:8px 8px 4px;
-}
-.xr-svg{display:block;width:100%;height:auto;user-select:none}
-.xr-trace{
-  fill:none;stroke:rgba(56,189,248,.22);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;
-  transition:stroke .25s ease,stroke-width .25s ease,opacity .25s ease;
-}
-.xr-pulse{
-  fill:none;stroke:var(--cyan);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;
-  stroke-dasharray:7 15;opacity:0;pointer-events:none;
-  transition:opacity .25s ease;
-}
-.xr-trace-group.is-active .xr-trace{
-  stroke:var(--lime);stroke-width:2.35;filter:url(#xrGlow);
-}
-.xr-trace-group.is-active .xr-pulse{
-  stroke:#e6ff99;opacity:.95;animation:xrDash 1.35s linear infinite;
-}
-.xr-pkt{opacity:0;transition:opacity .25s ease;pointer-events:none}
-.xr-trace-group.is-active .xr-pkt{opacity:1}
-@keyframes xrDash{to{stroke-dashoffset:-44}}
-
-.xr-svg-node{cursor:pointer;outline:none}
-.xr-svg-node .nd-box{
-  fill:rgba(11,16,24,.94);stroke:rgba(56,189,248,.42);stroke-width:1.25;
-  transition:fill .18s ease,stroke .18s ease,transform .18s ease;
-}
-.xr-svg-node .nd-ring{
-  fill:none;stroke:var(--cyan);stroke-width:1.2;opacity:.45;
-  transition:stroke .2s ease,opacity .2s ease;
-}
-.xr-svg-node .nd-dot{fill:var(--cyan);transition:fill .2s ease}
-.xr-svg-node .nd-id{font-family:var(--mono);font-size:8.5px;font-weight:700;letter-spacing:.08em;fill:var(--cyan);transition:fill .18s ease}
-.xr-svg-node .nd-lbl{font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.05em;fill:#dce5f2;transition:fill .18s ease}
-.xr-svg-node:hover .nd-box,.xr-svg-node:focus-visible .nd-box{stroke:var(--lime);fill:#111a14}
-.xr-svg-node:hover .nd-id,.xr-svg-node:focus-visible .nd-id{fill:var(--lime)}
-.xr-svg-node.is-active .nd-box{fill:#131d10;stroke:var(--lime);stroke-width:1.8;filter:url(#xrGlow)}
-.xr-svg-node.is-active .nd-ring{stroke:var(--lime);opacity:.95}
-.xr-svg-node.is-active .nd-dot{fill:var(--lime)}
-.xr-svg-node.is-active .nd-id{fill:var(--lime)}
-.xr-svg-node.is-active .nd-lbl{fill:#fff}
-
-/* 4-NODE SUBSYSTEM BAR BELOW SVG */
-.xr-nodes{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;
-  padding:10px 10px 11px;background:rgba(5,7,11,.88);border-top:1px solid var(--line);
-}
-@media(max-width:640px){.xr-nodes{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.xr-nbtn{
-  appearance:none;background:var(--panel);border:1px solid var(--line-strong);border-radius:6px;
-  padding:8px 9px;text-align:left;cursor:pointer;color:var(--fg-dim);
-  transition:border-color .16s ease,background .16s ease,color .16s ease,transform .14s ease;
-}
-.xr-nbtn:hover{border-color:rgba(198,255,61,.45);background:var(--panel-2);color:var(--fg)}
-.xr-nbtn[aria-pressed="true"]{
-  background:rgba(198,255,61,.1);border-color:var(--lime);color:#fff;
-  box-shadow:inset 0 0 0 1px rgba(198,255,61,.2),0 6px 18px rgba(0,0,0,.35);
-}
-.xr-nbtn .nk{display:flex;align-items:center;justify-content:space-between;gap:4px;font-family:var(--mono);font-size:9px;letter-spacing:.09em;color:var(--fg-mute);margin-bottom:3px}
-.xr-nbtn[aria-pressed="true"] .nk{color:var(--lime)}
-.xr-nbtn .nt{display:block;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.03em;line-height:1.25;color:inherit}
-
-/* INTEGRATED OPERATOR SHELL (CLI) */
-.xr-cli{
-  margin-top:16px;background:var(--panel);border:1px solid var(--line-strong);
-  border-radius:10px;overflow:hidden;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 18px 42px rgba(0,0,0,.48);
-}
-.cli-head{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding:8px 12px;background:rgba(5,7,11,.85);border-bottom:1px solid var(--line);
-  font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--fg-mute);
-}
-.cli-head b{color:var(--fg-dim);font-weight:500;display:inline-flex;align-items:center;gap:7px}
-.cli-head b i{width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 7px var(--mint)}
-.cli-out{
-  padding:10px 12px 6px;max-height:132px;overflow-y:auto;
-  font-family:var(--mono);font-size:11.5px;line-height:1.55;color:var(--fg-dim);
-  scrollbar-width:thin;scrollbar-color:#263245 transparent;
-}
-.cli-out div{margin-bottom:3px;word-break:break-word}
-.cli-out .ok{color:var(--mint)}.cli-out .cmd-echo{color:var(--lime)}.cli-out .err{color:#ff847c}.cli-out .dim{color:var(--fg-mute)}
-.cli-bar{
-  display:flex;align-items:center;gap:8px;padding:8px 12px;
-  border-top:1px solid var(--line);background:rgba(5,7,11,.62);
-}
-.cli-ps1{font-family:var(--mono);font-size:11.5px;color:var(--lime);white-space:nowrap}
-.cli-bar input{
-  flex:1;min-width:0;background:transparent;border:none;color:#fff;
-  font-family:var(--mono);font-size:12px;outline:none;caret-color:var(--lime);
-}
-.cli-bar input::placeholder{color:var(--fg-mute)}
-.cli-run{
-  background:var(--panel-3);color:var(--fg);border:1px solid var(--line-strong);
-  border-radius:4px;padding:5px 10px;font-family:var(--mono);font-size:10px;
-  letter-spacing:.08em;cursor:pointer;transition:border-color .15s,color .15s;
-}
-.cli-run:hover{border-color:var(--lime);color:var(--lime)}
-.cli-pills{
-  display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px 10px;
-  border-top:1px solid var(--line);background:rgba(7,10,16,.7);
-}
-.cli-pill{
-  background:var(--panel-2);color:var(--fg-dim);border:1px solid var(--line);
-  border-radius:4px;padding:4px 8px;font-family:var(--mono);font-size:10.5px;
-  cursor:pointer;transition:border-color .15s,color .15s,background .15s;
-}
-.cli-pill:hover{border-color:rgba(198,255,61,.45);color:var(--lime);background:var(--panel-3)}
-
-/* RIGHT COLUMN: 1-CLICK ALL-PROJECT TABS + LIVE DOSSIER */
-.xr-tabs-label{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-  font-family:var(--mono);font-size:10.5px;letter-spacing:.11em;color:var(--fg-dim);margin-bottom:8px;
-}
-.xr-tabs-label span:last-child{color:var(--fg-mute);font-size:10px}
-.xr-tabs{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:14px;
-}
-@media(max-width:620px){.xr-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.xr-tab{
-  appearance:none;background:var(--panel);border:1px solid var(--line-strong);border-radius:6px;
-  padding:7px 9px;text-align:left;cursor:pointer;color:var(--fg-dim);
-  transition:border-color .15s ease,background .15s ease,color .15s ease,transform .12s ease;
-}
-.xr-tab:hover{border-color:rgba(198,255,61,.45);background:var(--panel-2);color:#fff;transform:translateY(-1px)}
-.xr-tab[aria-selected="true"]{
-  background:var(--lime);border-color:var(--lime);color:var(--ink);
-  box-shadow:0 8px 22px rgba(198,255,61,.18);
-}
-.xr-tab small{
-  display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.09em;
-  color:var(--fg-mute);margin-bottom:2px;
-}
-.xr-tab[aria-selected="true"] small{color:rgba(5,7,11,.72);font-weight:700}
-.xr-tab b{
-  display:block;font-family:var(--mono);font-size:10.5px;font-weight:700;
-  letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+.tech-term .tk{color:var(--lime)}.tech-term .tc{color:var(--cyan)}.tech-term .tw{color:var(--amber)}.tech-term .tm{color:var(--mint)}
+.tech-note{
+  padding:10px 13px;border-radius:10px;background:rgba(255,159,67,.07);border:1px solid rgba(255,159,67,.24);
+  font-size:13px;line-height:1.52;color:#e4cbb2;
 }
 
-/* ENGINEERING DOSSIER CARD */
-.xr-dossier{
-  background:linear-gradient(170deg,rgba(14,20,31,.97),rgba(9,12,18,.99));
-  border:1px solid var(--line-strong);border-radius:12px;overflow:hidden;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 26px 68px rgba(0,0,0,.68);
-}
-.dos-top{
-  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;
-  padding:11px 16px;background:rgba(5,7,11,.85);border-bottom:1px solid var(--line);
-  font-family:var(--mono);font-size:10px;letter-spacing:.1em;
-}
-.dos-node-tag{color:var(--lime);font-weight:600}
-.dos-status{
-  padding:3px 8px;border-radius:3px;border:1px solid rgba(198,255,61,.36);
-  background:rgba(198,255,61,.1);color:var(--lime);font-size:9.5px;letter-spacing:.08em;
-}
-.dos-siblings{
-  display:flex;flex-wrap:wrap;align-items:center;gap:6px;
-  padding:8px 16px;background:rgba(11,16,24,.78);border-bottom:1px solid var(--line);
-  font-family:var(--mono);font-size:10px;color:var(--fg-mute);
-}
-.dos-siblings span{letter-spacing:.08em;margin-right:4px}
-.dos-sib{
-  appearance:none;background:var(--panel-2);border:1px solid var(--line-strong);border-radius:4px;
-  padding:4px 9px;font-family:var(--mono);font-size:10.5px;color:var(--fg-dim);cursor:pointer;
-  transition:border-color .15s,color .15s,background .15s;
-}
-.dos-sib:hover{border-color:rgba(198,255,61,.45);color:#fff}
-.dos-sib.on{background:rgba(198,255,61,.14);border-color:var(--lime);color:var(--lime);font-weight:600}
-
-.dos-body{padding:20px 20px 22px}
-@media(max-width:540px){.dos-body{padding:16px 15px 18px}}
-.dos-stack{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--cyan);margin-bottom:6px}
-.dos-body h3{
-  font-family:var(--display);font-weight:400;font-size:clamp(30px,3.8vw,44px);
-  line-height:.98;text-transform:uppercase;letter-spacing:.015em;color:#fff;margin-bottom:12px;
-}
-.dos-lead{font-size:15.2px;line-height:1.6;color:#d6e0ec;margin-bottom:16px}
-
-.dos-kpis{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:16px;
-}
-@media(max-width:520px){.dos-kpis{grid-template-columns:1fr}}
-.dos-kpi{
-  background:rgba(5,7,11,.72);border:1px solid var(--line-strong);border-radius:6px;
-  padding:9px 11px;
-}
-.dos-kpi b{display:block;font-family:var(--mono);font-size:13.5px;font-weight:700;color:var(--lime);margin-bottom:2px}
-.dos-kpi small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;color:var(--fg-dim);line-height:1.35}
-
-.dos-brew{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding:9px 12px;margin-bottom:16px;border-radius:6px;
-  background:#06090e;border:1px solid rgba(198,255,61,.32);
-  font-family:var(--mono);font-size:11.5px;color:#e6f4d0;
-}
-.dos-brew code{overflow-x:auto;white-space:nowrap;color:var(--lime)}
-.dos-brew button{
-  flex:none;background:rgba(198,255,61,.12);border:1px solid rgba(198,255,61,.4);
-  border-radius:4px;padding:4px 8px;font-family:var(--mono);font-size:9.5px;
-  letter-spacing:.08em;color:var(--lime);cursor:pointer;transition:background .15s,color .15s;
-}
-.dos-brew button:hover{background:var(--lime);color:var(--ink)}
-
-.dos-sec-title{
-  font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.12em;
-  color:var(--fg-mute);text-transform:uppercase;margin:14px 0 8px;
-}
-.dos-points{list-style:none;display:grid;gap:7px;margin-bottom:14px;font-size:14.2px;line-height:1.55;color:var(--fg-dim)}
-.dos-points li{padding-left:18px;position:relative}
-.dos-points li::before{content:">";position:absolute;left:0;top:0;font-family:var(--mono);font-weight:700;color:var(--lime)}
-.dos-points li b{color:var(--fg);font-weight:600}
-.dos-points code{font-family:var(--mono);font-size:12px;color:#dce7f5;background:rgba(255,255,255,.06);padding:1px 5px;border-radius:3px}
-.dos-note{
-  padding:9px 11px;margin:12px 0 14px;border-radius:6px;
-  background:rgba(255,138,31,.07);border:1px solid rgba(255,138,31,.25);
-  font-family:var(--mono);font-size:11px;line-height:1.5;color:#e0c6ad;
-}
-.dos-term{
-  background:#06090e;border:1px solid var(--line-strong);border-radius:7px;
-  padding:11px 13px;margin:12px 0 14px;font-family:var(--mono);font-size:10.4px;
-  line-height:1.55;color:#cad6e4;white-space:pre-wrap;word-break:break-word;
-}
-.dos-term .tk{color:var(--lime)}.dos-term .tc{color:var(--cyan)}.dos-term .tw{color:var(--amber)}.dos-term .tm{color:var(--mint)}
-
-.dos-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.dos-btn{
-  display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:5px;
-  font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.07em;
-  text-decoration:none;border:1px solid rgba(198,255,61,.5);background:var(--lime);color:var(--ink);
-  transition:transform .14s ease,background .14s ease,border-color .14s ease;
-}
-.dos-btn:hover{transform:translateY(-1px);background:#d8ff6c}
-.dos-btn.alt{background:var(--panel-2);color:var(--fg);border-color:var(--line-strong);font-weight:500}
-.dos-btn.alt:hover{border-color:var(--lime);color:var(--lime);background:var(--panel-3)}
-
-/* RICH MEDIA INSIDE DOSSIERS */
-.xr-media{margin:14px 0 6px;display:grid;gap:14px}
+/* Rich Media Store Mounted Inside Stage */
 .xr-media:empty{display:none}
-.xr-shots-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.xr-shots-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
 @media(max-width:600px){.xr-shots-grid{grid-template-columns:1fr}}
-.xr-media .shot{margin:0;background:#070a10;border:1px solid var(--line-strong);border-radius:7px;padding:7px}
-.xr-media .shot img{display:block;width:100%;height:auto;border-radius:4px}
-.xr-media .shot figcaption{font-family:var(--mono);font-size:10px;color:var(--fg-dim);margin-top:6px;line-height:1.4}
+.shot{margin:0;background:#070a10;border:1px solid var(--line-strong);border-radius:12px;padding:8px}
+.shot img{display:block;width:100%;height:auto;border-radius:7px}
+.shot figcaption{font-size:12px;color:var(--fg-dim);margin-top:7px;line-height:1.4}
 
-.cc-rack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0 12px}
-@media(max-width:540px){.cc-rack{grid-template-columns:1fr}}
-.cc-rack div{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11px;background:#091410;border:1px solid rgba(61,220,132,.24);border-radius:5px;padding:6px 9px;color:#d3f8e2}
-.cc-rack i{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 7px var(--mint);flex:none}
-
-.frame{
-  background:var(--panel);border:1px solid var(--line-strong);border-radius:8px;
-  box-shadow:0 12px 32px rgba(0,0,0,.55);padding:10px;position:relative;
-}
-.archive-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start}
+.archive-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start;width:100%}
 @media(max-width:640px){.archive-grid{grid-template-columns:1fr}}
+.frame{background:var(--panel);border:1px solid var(--line-strong);border-radius:10px;padding:8px;position:relative}
 .flip{perspective:900px;cursor:pointer}
 .flip .in{position:relative;transition:transform .7s;transform-style:preserve-3d}
 .flip:hover .in,.flip.on .in{transform:rotateY(180deg)}
-.flip img{backface-visibility:hidden;border-radius:4px;width:100%;height:auto}
+.flip img{backface-visibility:hidden;border-radius:6px;width:100%;height:auto}
 .flip img.back{position:absolute;inset:0;transform:rotateY(180deg);height:100%;object-fit:cover}
-.hint{font-family:var(--mono);font-size:9.5px;color:var(--fg-dim);letter-spacing:.06em;margin-top:6px;text-align:center}
+.hint{font-size:12px;color:var(--fg-dim);margin-top:7px;text-align:center}
 
-/* BADUSB ILLUSTRATED DEMO */
-.usb-demo{position:relative;overflow:hidden;padding:6px 0 10px;background:#070a10;border:1px solid var(--line);border-radius:8px}
+/* BadUSB Illustrated Laptop Demo */
+.usb-demo{position:relative;overflow:hidden;padding:6px 0 10px;width:100%}
 .mac{display:block;width:100%;max-width:432px;height:auto;margin:0 auto}
 .mac .mshadow{opacity:.85}
 .scr{width:300px;height:190px;position:relative;background:#060a0f;overflow:hidden;font-family:var(--mono);color:#e7edf3;border-radius:2px}
@@ -567,9 +424,9 @@ h2{font-family:var(--display);font-weight:400;font-size:clamp(42px,6.4vw,84px);l
 .scr .glass{position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,.08) 0 15%,rgba(255,255,255,0) 44%);pointer-events:none;z-index:6}
 .l-desk{background:radial-gradient(120% 95% at 28% 0%,#18294a,#0b1326 55%,#050811)}
 .l-desk .wall-top{position:absolute;inset:0;background:radial-gradient(60% 40% at 78% 110%,rgba(61,220,132,.18),transparent 70%)}
-.scr .mbar{position:absolute;top:0;left:0;right:0;height:17px;background:rgba(5,7,11,.7);backdrop-filter:blur(2px);display:flex;align-items:center;gap:9px;padding:0 10px;font-size:10px;color:#e7ecf2;z-index:2}
-.scr .mbar b{color:#fff}.scr .mbar .r{margin-left:auto;opacity:.85}
-.l-desk .clock{position:absolute;top:30px;left:0;right:0;text-align:center;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+.scr .mbar{position:absolute;top:0;left:0;right:0;height:17px;background:rgba(5,7,11,.7);display:flex;align-items:center;gap:9px;padding:0 10px;font-size:10px;color:#e7ecf2;z-index:2}
+.scr .mbar .r{margin-left:auto;opacity:.85}
+.l-desk .clock{position:absolute;top:30px;left:0;right:0;text-align:center;color:#fff}
 .l-desk .clock .t{font-family:var(--body);font-weight:500;font-size:40px;line-height:1}
 .l-desk .clock .dt{font-size:10px;opacity:.85;margin-top:2px}
 .l-desk .dock{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);display:flex;gap:7px;padding:5px 8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);border-radius:11px}
@@ -603,178 +460,131 @@ h2{font-family:var(--display);font-weight:400;font-size:clamp(42px,6.4vw,84px);l
 #usbdemo.plug .pico .led,#usbdemo.search .pico .led,#usbdemo.term .pico .led,#usbdemo.done .pico .led{fill:#c6ff3d;filter:drop-shadow(0 0 5px #c6ff3d);animation:usbblink 1s steps(2) infinite}
 @keyframes usbblink{50%{opacity:.35}}
 
-.prints{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:6px}
-.print{
-  position:relative;background:#0c1118;border:1px solid rgba(255,255,255,.14);border-radius:6px;
-  padding:8px 8px 20px;box-shadow:0 12px 28px rgba(0,0,0,.55);color:var(--fg);
-  width:190px;transform:rotate(var(--r,-2deg));transition:transform .2s,border-color .2s;
-}
-.print:hover{transform:rotate(0) scale(1.03);border-color:var(--mint)}
-.print picture{display:block;line-height:0}
-.print img{display:block;width:100%;height:124px;object-fit:cover;border-radius:3px}
-.print .tape{position:absolute;top:-9px;left:50%;transform:translateX(-50%) rotate(-3deg);width:68px;height:16px;background:rgba(61,220,132,.35);border:1px solid rgba(61,220,132,.4)}
-.print:nth-child(2) .tape{transform:translateX(-50%) rotate(4deg);background:rgba(198,255,61,.32);border-color:rgba(198,255,61,.4)}
-.print figcaption{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-align:center;margin-top:8px;color:var(--mint)}
-@media(max-width:600px){.print{width:46%;min-width:140px}.print img{height:104px}}
-
-/* GLIM WINDOW */
-.glimwin{width:100%;margin:0 auto;background:var(--void);border:1px solid rgba(255,255,255,.16);border-radius:8px;overflow:hidden;box-shadow:0 12px 28px rgba(0,0,0,.55)}
+.glimwin{width:100%;margin:0 auto;background:var(--void);border:1px solid rgba(255,255,255,.15);border-radius:10px;overflow:hidden}
 .glimwin .tb{display:flex;align-items:center;gap:6px;padding:6px 9px;background:#10151f;border-bottom:1px solid var(--line)}
 .glimwin .tb i{width:7px;height:7px;border-radius:50%;display:block;background:#333}.glimwin .tb i:first-child{background:var(--red)}.glimwin .tb i:nth-child(2){background:var(--gold)}.glimwin .tb i:nth-child(3){background:var(--mint)}
-.glimwin .tb span{flex:1;text-align:center;font-family:var(--mono);font-size:9.5px;color:#d9e2ea;margin-right:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.glimwin .tb span{flex:1;text-align:center;font-family:var(--mono);font-size:9.5px;color:#d9e2ea;margin-right:20px}
 .glimwin .pane{position:relative;aspect-ratio:4/5;background:#0b0d17 url(assets/glim-lab-poster.jpg) center/cover;overflow:hidden}
-.glimwin .pane video,.glimwin .pane img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.glimwin .sb{display:flex;justify-content:space-between;gap:8px;padding:6px 9px;font-family:var(--mono);font-size:9.5px;color:var(--fg-dim);border-top:1px solid var(--line)}
-.glimwin .sb b{color:var(--cyan);font-weight:500}
+.glimwin .pane video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 @media(prefers-reduced-motion:reduce){.glimwin video{display:none}}
 
-/* DARK EXPERIENCE & SKILLS MATRIX (#xp) */
+/* ---------- Experience & Education (#xp) ---------- */
 .xp{background:var(--void-2);border-bottom:1px solid var(--line)}
-.xp-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;margin-top:36px;align-items:start}
-@media(max-width:940px){.xp-grid{grid-template-columns:1fr;gap:32px}}
-.tl{border-left:1px solid var(--line-strong);padding-left:26px;position:relative}
+.xp-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;margin-top:44px;align-items:start}
+@media(max-width:940px){.xp-grid{grid-template-columns:1fr;gap:36px}}
+
+.tl{border-left:1px solid var(--line-strong);padding-left:28px;position:relative}
 .tl article{
-  position:relative;padding:18px 20px;margin-bottom:18px;
-  background:var(--panel);border:1px solid var(--line);border-radius:8px;
+  position:relative;padding:22px 24px;margin-bottom:20px;
+  background:var(--panel);border:1px solid var(--line);border-radius:16px;
   transition:border-color .2s,background .2s;
 }
 .tl article:last-child{margin-bottom:0}
 .tl article:hover{border-color:var(--line-strong);background:var(--panel-2)}
 .tl article::before{
-  content:"";position:absolute;left:-32.5px;top:24px;width:11px;height:11px;
-  border-radius:50%;background:var(--panel-3);border:2px solid var(--fg-mute);
+  content:"";position:absolute;left:-34.5px;top:28px;width:11px;height:11px;
+  border-radius:50%;background:var(--panel-2);border:2px solid var(--fg-mute);
 }
 .tl article.active::before{background:var(--lime);border-color:var(--void);box-shadow:0 0 12px var(--lime)}
-.tl article.edu::before{background:var(--cyan);border-color:var(--void);box-shadow:0 0 10px rgba(56,189,248,.65)}
+.tl article.edu::before{background:var(--cyan);border-color:var(--void);box-shadow:0 0 10px rgba(56,189,248,.6)}
 .tl .when{
-  display:flex;flex-wrap:wrap;align-items:center;gap:8px;
-  font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--lime);margin-bottom:6px;
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px;
+  font-size:13px;font-weight:500;color:var(--lime);margin-bottom:8px;
 }
 .tl .when .badge{
-  padding:2px 7px;border-radius:3px;border:1px solid rgba(198,255,61,.32);
-  background:rgba(198,255,61,.08);font-size:9.5px;color:var(--lime);
+  padding:3px 10px;border-radius:999px;border:1px solid rgba(198,255,61,.30);
+  background:rgba(198,255,61,.08);font-size:11.5px;color:var(--lime);
 }
 .tl article.edu .when{color:var(--cyan)}
-.tl article.edu .when .badge{border-color:rgba(56,189,248,.32);background:rgba(56,189,248,.08);color:var(--cyan)}
-.tl article.past .when{color:var(--fg-dim)}
-.tl h3{font-family:var(--display);font-weight:400;font-size:30px;text-transform:uppercase;line-height:1.05;margin-bottom:8px;color:#fff;letter-spacing:.02em}
-.tl p{font-size:14.5px;color:var(--fg-dim);line-height:1.58}
+.tl article.edu .when .badge{border-color:rgba(56,189,248,.30);background:rgba(56,189,248,.08);color:var(--cyan)}
+.tl article.past .when{color:var(--fg-mute)}
+.tl h3{font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.2;margin-bottom:8px;color:#fff}
+.tl p{font-size:15.5px;color:var(--fg-dim);line-height:1.62}
 .tl p a{color:var(--lime);text-decoration:none;border-bottom:1px solid rgba(198,255,61,.35)}
 .tl p a:hover{border-bottom-color:var(--lime)}
 
-.skills{display:grid;grid-template-columns:1fr;gap:14px}
+.skills{display:grid;grid-template-columns:1fr;gap:16px}
 .skill-card{
-  border:1px solid var(--line);border-radius:8px;padding:16px 18px;
-  background:var(--panel);box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
-  transition:border-color .2s;
+  border:1px solid var(--line);border-radius:16px;padding:20px 22px;
+  background:var(--panel);
 }
-.skill-card:hover{border-color:var(--line-strong)}
-.skill-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--fg-dim)}
-.skill-head b{color:var(--fg);font-weight:700}
+.skill-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px;font-size:13px;font-weight:600;color:var(--fg)}
 .skill-head i{width:7px;height:7px;border-radius:50%;background:var(--lime)}
 .skill-card:nth-child(2) .skill-head i{background:var(--amber)}
 .skill-card:nth-child(3) .skill-head i{background:var(--mint)}
 .skill-card:nth-child(4) .skill-head i{background:var(--cyan)}
-.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips span{
-  font-family:var(--mono);font-size:11.5px;padding:4px 9px;border-radius:4px;
-  border:1px solid var(--line-strong);background:var(--panel-2);color:#dce4ef;line-height:1.35;
+  font-size:13px;padding:5px 11px;border-radius:999px;
+  border:1px solid var(--line-strong);background:rgba(255,255,255,.03);color:#dce4ef;line-height:1.3;
 }
-.chips span.sig{border-color:rgba(198,255,61,.36);background:rgba(198,255,61,.09);color:var(--lime)}
-.chips span.sec{border-color:rgba(255,138,31,.38);background:rgba(255,138,31,.1);color:#ffc182}
-.chips span.ai{border-color:rgba(56,189,248,.36);background:rgba(56,189,248,.1);color:#bae6fd}
+html.tech-mode .chips span{font-family:var(--mono);font-size:11.5px;border-radius:6px}
+.chips span.sig{border-color:rgba(198,255,61,.32);background:rgba(198,255,61,.08);color:var(--lime)}
+.chips span.sec{border-color:rgba(255,159,67,.35);background:rgba(255,159,67,.09);color:#ffc68a}
+.chips span.ai{border-color:rgba(56,189,248,.34);background:rgba(56,189,248,.09);color:#bae6fd}
 
-/* DARKROOM CONTACT-SHEET PRINTS (#off) */
+/* ---------- Outside of Work (#off) ---------- */
 .off{background:var(--void);border-bottom:1px solid var(--line)}
-.film-bar{
-  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
-  margin-top:28px;padding:8px 14px;border:1px solid var(--line);border-bottom:none;
-  border-radius:8px 8px 0 0;background:var(--panel);
-  font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--fg-mute);
+.photo-grid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:36px;
 }
-.film-bar b{color:var(--amber);font-weight:500}
-.roll{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;
-  padding:18px;border:1px solid var(--line);border-radius:0 0 8px 8px;
-  background:#070a10;
+@media(max-width:860px){.photo-grid{grid-template-columns:1fr 1fr;gap:14px}}
+.photo-card{
+  background:var(--panel);border:1px solid var(--line);border-radius:16px;
+  padding:10px 10px 14px;transition:transform .24s ease,border-color .24s ease;
 }
-@media(max-width:860px){.roll{grid-template-columns:1fr 1fr;gap:14px;padding:14px}}
-@media(max-width:460px){.roll{grid-template-columns:1fr 1fr;gap:10px;padding:10px}}
-.roll figure{
-  position:relative;background:#0c1018;border:1px solid rgba(255,255,255,.11);border-radius:6px;
-  padding:9px 9px 12px;color:var(--fg);
-  box-shadow:0 12px 30px rgba(0,0,0,.55);
-  transition:transform .22s ease,border-color .22s ease;
-}
-.roll figure:hover{transform:translateY(-4px);border-color:rgba(198,255,61,.4)}
-.frame-meta{
-  display:flex;justify-content:space-between;align-items:center;gap:6px;
-  font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--fg-mute);margin-bottom:7px;
-}
-.frame-meta b{color:var(--amber);font-weight:500}
-.frame-img{position:relative;overflow:hidden;border-radius:4px;border:1px solid rgba(255,255,255,.08);background:#05070b}
-.roll img{
+.photo-card:hover{transform:translateY(-4px);border-color:rgba(198,255,61,.36)}
+.photo-img{position:relative;overflow:hidden;border-radius:10px;background:#05070b}
+.photo-card img{
   aspect-ratio:4/4.4;object-fit:cover;width:100%;
-  filter:contrast(1.04) brightness(.93);transition:transform .45s ease,filter .3s ease;
+  transition:transform .5s ease;
 }
-.roll figure:hover img{transform:scale(1.03);filter:contrast(1.06) brightness(1)}
-.roll figcaption{
-  margin-top:9px;display:flex;align-items:center;justify-content:space-between;gap:6px;
-  font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--fg-dim);
+.photo-card:hover img{transform:scale(1.03)}
+.photo-card figcaption{
+  margin-top:11px;padding:0 4px;font-size:14px;font-weight:500;color:var(--fg-dim);
 }
-.roll figcaption span:last-child{color:var(--fg-mute);font-size:9.5px;white-space:nowrap;flex-shrink:0}
-.stub{
-  position:absolute;right:7px;bottom:7px;z-index:3;
-  background:rgba(10,24,46,.92);color:#d7ebff;border:1px solid rgba(56,189,248,.4);
-  transform:rotate(-4deg);padding:5px 9px 5px 13px;border-radius:4px;
-  font-family:var(--mono);line-height:1.15;box-shadow:0 8px 20px rgba(0,0,0,.6);backdrop-filter:blur(6px);
-}
-.stub::before{content:"";position:absolute;left:6px;top:4px;bottom:4px;border-left:1.5px dashed rgba(56,189,248,.55)}
-.stub small{display:block;font-size:7px;letter-spacing:.1em;color:var(--cyan)}
-.stub b{display:block;font-size:10.5px;letter-spacing:.12em;color:#fff;margin-top:1px}
-@media(max-width:520px){.stub{right:5px;bottom:5px;padding:4px 7px 4px 10px}.stub small{font-size:6px}.stub b{font-size:9px}}
 
-/* CONTACT TERMINAL (#contact) */
+/* ---------- Contact (#contact) ---------- */
 .contact{
-  background:radial-gradient(800px 420px at 50% 100%,rgba(198,255,61,.06),transparent 65%),var(--void-2);
+  background:radial-gradient(840px 420px at 50% 100%,rgba(198,255,61,.06),transparent 65%),var(--void-2);
   text-align:center;
 }
 .contact-box{
-  max-width:790px;margin:0 auto;padding:42px 28px;
-  background:var(--panel);border:1px solid var(--line-strong);border-radius:12px;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 26px 70px rgba(0,0,0,.65);
+  max-width:760px;margin:0 auto;padding:clamp(36px,5vw,56px) clamp(22px,4vw,44px);
+  background:var(--panel);border:1px solid var(--line-strong);border-radius:26px;
+  box-shadow:0 28px 72px rgba(0,0,0,.55);
 }
-@media(max-width:600px){.contact-box{padding:32px 18px}}
-.contact h2{font-size:clamp(46px,8vw,96px);margin-bottom:14px}
+.contact h2{font-size:clamp(46px,7.5vw,88px);margin-bottom:14px}
 .contact h2 span{color:var(--lime)}
-.contact .sub{margin:0 auto 26px}
+.contact .sec-sub{margin:0 auto 28px}
 .copy-pill{
-  display:inline-flex;align-items:center;gap:10px;max-width:100%;
-  padding:9px 14px;margin-bottom:26px;border-radius:6px;
+  display:inline-flex;align-items:center;gap:12px;max-width:100%;
+  padding:10px 18px;margin-bottom:28px;border-radius:999px;
   background:var(--void);border:1px solid var(--line-strong);color:var(--fg);
-  font-family:var(--mono);font-size:13px;cursor:pointer;
+  font-family:var(--mono);font-size:13.5px;cursor:pointer;
   transition:border-color .16s,background .16s;
 }
 .copy-pill:hover{border-color:var(--lime);background:var(--panel-2)}
 .copy-pill .copy-tag{
-  padding:3px 7px;border-radius:3px;background:rgba(198,255,61,.12);
-  border:1px solid rgba(198,255,61,.35);color:var(--lime);font-size:10px;letter-spacing:.08em;
+  padding:4px 10px;border-radius:999px;background:rgba(198,255,61,.12);
+  border:1px solid rgba(198,255,61,.32);color:var(--lime);font-family:var(--body);font-size:12px;font-weight:600;
 }
 .copy-pill.copied{border-color:var(--mint)}
 .copy-pill.copied .copy-tag{background:rgba(61,220,132,.15);border-color:rgba(61,220,132,.45);color:var(--mint)}
 .contact .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 
 footer{
-  background:#030508;border-top:1px solid var(--line);
-  padding:22px 0;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;
-  color:var(--fg-mute);text-align:center;
+  background:#04060a;border-top:1px solid var(--line);
+  padding:26px 0;font-size:13.5px;color:var(--fg-mute);text-align:center;
 }
-footer span{color:var(--fg-dim)}
+footer span{color:var(--fg-dim);font-weight:500}
+footer a{color:var(--fg-dim);text-decoration:underline;text-underline-offset:3px}
+footer a:hover{color:var(--fg)}
 
 .shl{display:inline-block;height:.82em;width:auto;aspect-ratio:1540/870;vertical-align:-.02em;color:var(--fg)}
-.reveal{opacity:0;transform:translateY(20px);transition:opacity .55s ease,transform .55s ease}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease}
 .reveal.vis{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.xr-pkt{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -782,357 +592,113 @@ footer span{color:var(--fg-dim)}
 <div class="cursor-glow" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
 
-<nav aria-label="Primary navigation">
+<nav class="topnav" aria-label="Primary navigation">
   <div class="wrap">
     <a class="logo" href="#top">
       <svg class="shl" aria-hidden="true"><use href="#shl"/></svg>
-      <span class="logo-text">STEVEN HAINLEY</span>
-      <span class="logo-node">[WPI // SEC-29]</span>
+      <span class="logo-text">Steven Hainley</span>
     </a>
-    <ul>
-      <li><a href="#select"><span>01</span>X-Ray Lab</a></li>
-      <li><a href="#xp"><span>02</span>Experience</a></li>
-      <li><a href="#off"><span>03</span>Off Clock</a></li>
-      <li><a href="#contact"><span>04</span>Contact</a></li>
+    <ul class="nav-links">
+      <li><a href="#select">Work</a></li>
+      <li><a href="#xp">Experience</a></li>
+      <li><a href="#off">Outside Work</a></li>
+      <li><a href="#contact">Contact</a></li>
     </ul>
     <div class="nav-right">
-      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-drawer">[MENU]</button>
-      <a class="btn nav-btn" href="assets/Steven-Hainley-Resume.pdf">RESUME PDF</a>
+      <div class="mode-switch" role="group" aria-label="Reading mode">
+        <button type="button" class="mode-btn" data-set-mode="plain" aria-pressed="true">Everyday</button>
+        <button type="button" class="mode-btn" data-set-mode="tech" aria-pressed="false"><span class="mode-dot" aria-hidden="true"></span><span class="mode-hide-sm">Recruiter / </span>Tech</button>
+      </div>
+      <a class="btn nav-resume" href="assets/Steven-Hainley-Resume.pdf">Resume</a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-drawer">Menu</button>
     </div>
   </div>
   <div class="nav-drawer" id="nav-drawer">
-    <a href="#select">01 // Attack-Surface X-Ray Lab</a>
-    <a href="#xp">02 // Education &amp; Experience</a>
-    <a href="#off">03 // Off the Clock</a>
-    <a href="#contact">04 // Contact Terminal</a>
+    <a href="#select">Selected Work</a>
+    <a href="#xp">Experience &amp; Education</a>
+    <a href="#off">Outside of Work</a>
+    <a href="#contact">Contact</a>
+    <a href="assets/Steven-Hainley-Resume.pdf">Read Resume (PDF)</a>
   </div>
 </nav>
 
 <main id="main">
 <header class="hero" id="top">
   <canvas id="hero-canvas" aria-hidden="true"></canvas>
-  <div class="wrap">
+  <div class="wrap hero-grid">
     <div>
-      <div class="hud-strip">
-        <span class="tag-pill live"><span class="dot"></span>OPEN TO SUMMER 2027 SECURITY &amp; SYSTEMS INTERNSHIPS</span>
-        <span class="tag-pill accent">[HID + L2/L3_GUARD: ACTIVE]</span>
-        <span class="tag-pill" id="est-clock">EST // --:--:--</span>
+      <div class="status-pill">
+        <span class="dot" aria-hidden="true"></span>
+        <span>Open for Summer 2027 Internships</span>
       </div>
+
       <h1 id="name" aria-label="Steven Hainley.">Steven<br>Hain<span class="o">l</span>ey<span class="dot">.</span></h1>
-      <p class="lead">I'm a sophomore studying <strong>Cybersecurity (BS) at WPI</strong>, Class of 2029, with a Law &amp; Technology minor. I build <strong>C/C++ network dissectors, macOS endpoint defenses, and hardware security tools</strong>, and ship open-source releases through my studio.</p>
-      <div class="ctas">
-        <a class="btn" href="#select" id="explore-xray">[EXPLORE X-RAY LAB]</a>
-        <a class="btn ghost" href="assets/Steven-Hainley-Resume.pdf">[INSPECT RESUME]</a>
+
+      <p class="hero-lead vm-plain">I study <strong>Cybersecurity at Worcester Polytechnic Institute</strong> ('29) and founded <strong>sh. industries</strong>, an independent software studio in Massachusetts. I build <strong>free, private security apps</strong> that protect everyday laptops from sketchy public Wi-Fi, VPN tricks, and fake USB charging cables.</p>
+
+      <p class="hero-lead vm-tech">Sophomore <strong>B.S. Cybersecurity</strong> student at WPI ('29, Law &amp; Technology minor, 3.7 GPA) and founder of <strong>sh. industries</strong>. I engineer <strong>C/C++20 network dissectors, macOS endpoint defenses, and hardware security tools</strong>—benchmarked against physical hardware, verified under ASan/UBSan and Valgrind, and shipped via Homebrew.</p>
+
+      <div class="hero-ctas">
+        <a class="btn" href="#select">Explore work</a>
+        <a class="btn ghost" href="assets/Steven-Hainley-Resume.pdf">Read resume</a>
       </div>
-      <div class="hero-micro">
-        <span><b>STUDIO</b> // <a href="https://shindustries.co/" target="_blank" rel="noopener noreferrer">sh. industries</a></span>
-        <span><b>ENDPOINT</b> // <a href="https://shindustries.co/duckyguard/" target="_blank" rel="noopener noreferrer">DuckyGuard 2.2</a></span>
-        <span><b>NETWORK</b> // <a href="https://github.com/stevenhainley/frameeagle" target="_blank" rel="noopener noreferrer">FrameEagle 0.1 (C++20)</a></span>
-        <span><b>STATUS</b> // U.S. Citizen &middot; Security+ (In Progress)</span>
+
+      <p class="hero-mode-note vm-plain">
+        <span>Hiring for security or systems engineering?</span>
+        <button type="button" class="hero-mode-link" data-set-mode="tech">Switch to Recruiter &amp; Technical View</button>
+      </p>
+      <p class="hero-mode-note vm-tech">
+        <span>Showing full C++20, kernel, and hardware benchmarks.</span>
+        <button type="button" class="hero-mode-link" data-set-mode="plain">Switch back to Everyday View</button>
+      </p>
+
+      <div class="hero-meta">
+        <span>Studio: <a href="https://shindustries.co/" target="_blank" rel="noopener noreferrer">sh. industries</a></span>
+        <span>Apps: <a href="https://shindustries.co/frameeagle/" target="_blank" rel="noopener noreferrer">FrameEagle</a> &amp; <a href="https://shindustries.co/duckyguard/" target="_blank" rel="noopener noreferrer">DuckyGuard</a></span>
+        <span>U.S. Citizen · WPI Dean's List</span>
       </div>
     </div>
 
-    <aside class="specimen" aria-label="Operator dossier specimen">
-      <div class="spec-head">
-        <span class="id"><i></i>SPECIMEN // SH-01</span>
-        <span class="loc">EAST TAUNTON, MA</span>
-      </div>
-      <div class="spec-view">
+    <aside class="portrait-card" aria-label="Portrait of Steven Hainley">
+      <div class="portrait-frame">
         <picture>
           <source srcset="assets/steven-headshot.webp" type="image/webp">
-          <img src="assets/steven-headshot.jpg" alt="Steven Hainley studio portrait" width="396" height="445" fetchpriority="high" decoding="async">
+          <img src="assets/steven-headshot.jpg" alt="Studio portrait of Steven Hainley" width="396" height="445" fetchpriority="high" decoding="async">
         </picture>
-        <div class="reticle" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-        <div class="spec-badge">WPI // SEC-29</div>
-        <div class="spec-overlay">
-          <div class="spec-status-row">
-            <span class="spec-k">LIVE TELEMETRY</span>
-            <div class="spec-pips" id="spec-pips" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
-          </div>
-          <div class="spec-line" id="spec-line" aria-live="polite">FRAMEEAGLE 0.1 / C++20 WI-FI TRUST SCORE</div>
+      </div>
+      <div class="portrait-caption">
+        <div>
+          <b>Steven Hainley</b>
+          <span>WPI Cybersecurity '29 · 3.7 GPA</span>
         </div>
-      </div>
-      <div class="spec-foot">
-        <div class="spec-cell"><small>DEGREE &amp; CLEARANCE</small><span>BS CYBER '29 &middot; U.S. CITIZEN</span></div>
-        <div class="spec-cell"><small>ACADEMIC STANDING</small><span>3.7 GPA &middot; DEAN'S LIST</span></div>
-      </div>
-      <div class="spec-actions">
-        <a class="spec-act primary" href="#select" id="hero-inspect-flagships">[INSPECT FLAGSHIPS]</a>
-        <a class="spec-act" href="assets/Steven-Hainley-Resume.pdf">[PDF DOSSIER]</a>
+        <span class="portrait-loc">East Taunton, MA</span>
       </div>
     </aside>
   </div>
 </header>
 
-<div class="ticker" aria-hidden="true"><div class="track" id="t1"></div></div>
-
-<section class="select" id="select">
+<section class="work-sec" id="select">
   <div class="wrap">
-    <div class="eyebrow">01 // ATTACK-SURFACE X-RAY &amp; ENGINEERING DOSSIERS</div>
-    <h2>Things I've<br>built.</h2>
-    <p class="sub">Click any subsystem node on the live laptop and network perimeter blueprint — or jump straight to a build tab — to trace the wire path and inspect the engineering dossier.</p>
-
-    <div class="xr-stage">
-      <div class="xr-left">
-        <div class="xr-panel" id="xray-panel">
-          <div class="xr-head">
-            <span class="xr-live"><i></i>PERIMETER X-RAY // MACOS ARM64 + LINUX RACK</span>
-            <span class="xr-coord" id="xr-active-trace-label">TRACE 02 // WI-FI &amp; PCAP WIRE</span>
-          </div>
-
-          <div class="xr-canvas">
-            <svg class="xr-svg" viewBox="0 0 680 432" role="group" aria-label="Interactive laptop, network perimeter, and Linux server attack-surface schematic" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <filter id="xrGlow" x="-25%" y="-25%" width="150%" height="150%">
-                  <feGaussianBlur stdDeviation="3.2" result="blur"/>
-                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-                </filter>
-                <linearGradient id="xrChassis" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#131b29" stop-opacity=".88"/>
-                  <stop offset="1" stop-color="#090d14" stop-opacity=".95"/>
-                </linearGradient>
-                <linearGradient id="xrRack" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#111926" stop-opacity=".92"/>
-                  <stop offset="1" stop-color="#080c13" stop-opacity=".96"/>
-                </linearGradient>
-              </defs>
-
-              <!-- Blueprint fiducials & scale ticks -->
-              <g stroke="rgba(255,255,255,.14)" stroke-width="1" fill="none" aria-hidden="true">
-                <path d="M16 22h10M21 17v10M654 22h10M659 17v10M16 410h10M21 405v10M654 410h10M659 405v10"/>
-                <line x1="42" y1="22" x2="180" y2="22" stroke-dasharray="2 6"/>
-                <line x1="500" y1="410" x2="638" y2="410" stroke-dasharray="2 6"/>
-              </g>
-              <text x="42" y="18" font-family="'JetBrains Mono',monospace" font-size="8" fill="#647182" letter-spacing="1.2">SCHEMATIC // ENDPOINT_L2_L7_TOPOLOGY</text>
-              <text x="638" y="403" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="8" fill="#647182" letter-spacing="1.1">BREW TAP // STEVENHAINLEY/TAP</text>
-
-              <!-- BASE HARDWARE ARCHITECTURE: MACBOOK X-RAY (LEFT-CENTER) -->
-              <g aria-hidden="true">
-                <!-- Laptop Display Lid -->
-                <rect x="122" y="116" width="236" height="134" rx="7" fill="url(#xrChassis)" stroke="#2b394f" stroke-width="1.5"/>
-                <rect x="131" y="126" width="218" height="114" rx="3" fill="#070a10" stroke="#1d283a" stroke-width="1"/>
-                <circle cx="240" cy="121" r="1.8" fill="#38bdf8" opacity=".75"/>
-                <!-- Screen HUD Telemetry Readout -->
-                <rect x="140" y="135" width="200" height="18" rx="2" fill="#0d1522" stroke="rgba(56,189,248,.25)" stroke-width=".8"/>
-                <circle cx="149" cy="144" r="2.5" fill="#c6ff3d"/>
-                <text x="157" y="147" font-family="'JetBrains Mono',monospace" font-size="8" fill="#9aa7b8" letter-spacing=".8" id="xr-scr-node">NODE 02 // WI-FI &amp; PCAP</text>
-                <text x="142" y="172" font-family="'Anton',Impact,sans-serif" font-size="18" fill="#eef2f7" letter-spacing=".8" id="xr-scr-title">FRAMEEAGLE 0.1</text>
-                <text x="142" y="187" font-family="'JetBrains Mono',monospace" font-size="8.2" fill="#c6ff3d" id="xr-scr-sub">C++20 · PF_ROUTE · DOH/SPKI</text>
-                <!-- Internal Kernel / Subsystem Bus Blocks on Screen -->
-                <rect x="142" y="198" width="92" height="32" rx="2.5" fill="#0b111b" stroke="#223047" stroke-width=".9"/>
-                <text x="148" y="210" font-family="'JetBrains Mono',monospace" font-size="7.2" fill="#647182">DARWIN KERNEL</text>
-                <text x="148" y="222" font-family="'JetBrains Mono',monospace" font-size="7.8" fill="#dce5f2">CGEvent · IOKit</text>
-                <rect x="242" y="198" width="96" height="32" rx="2.5" fill="#0b111b" stroke="#223047" stroke-width=".9"/>
-                <text x="248" y="210" font-family="'JetBrains Mono',monospace" font-size="7.2" fill="#647182">NET STACK</text>
-                <text x="248" y="222" font-family="'JetBrains Mono',monospace" font-size="7.8" fill="#38bdf8">BPF · PF_ROUTE</text>
-
-                <!-- Laptop Base Deck & Internal Logic Board X-Ray -->
-                <polygon points="122,252 358,252 384,316 96,316" fill="url(#xrChassis)" stroke="#2f3f58" stroke-width="1.5" stroke-linejoin="round"/>
-                <polygon points="96,316 384,316 384,323 96,323" fill="#0d131d" stroke="#263348" stroke-width="1"/>
-                <!-- Logic Board Outline Inside Deck -->
-                <rect x="144" y="259" width="192" height="44" rx="3" fill="#080c12" stroke="#233249" stroke-width="1" stroke-dasharray="3 2"/>
-                <!-- Dual Cooling Fans -->
-                <circle cx="170" cy="281" r="14" fill="#0b1018" stroke="#26354d" stroke-width="1"/>
-                <circle cx="170" cy="281" r="5" fill="none" stroke="#38bdf8" stroke-opacity=".35" stroke-width=".9"/>
-                <circle cx="310" cy="281" r="14" fill="#0b1018" stroke="#26354d" stroke-width="1"/>
-                <circle cx="310" cy="281" r="5" fill="none" stroke="#38bdf8" stroke-opacity=".35" stroke-width=".9"/>
-                <!-- M-Series SoC Silicon Die -->
-                <rect x="215" y="265" width="50" height="32" rx="3" fill="#101826" stroke="#3c5275" stroke-width="1.2"/>
-                <text x="240" y="280" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="7.5" font-weight="700" fill="#eef2f7">ARM64</text>
-                <text x="240" y="290" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="6.8" fill="#9aa7b8">SOC DIE</text>
-                <!-- Left USB-C Port Receptacle -->
-                <rect x="104" y="274" width="16" height="12" rx="2" fill="#05070b" stroke="#53698a" stroke-width="1.2"/>
-                <!-- External Hardware Injector Dongle Wireframe -->
-                <rect x="34" y="269" width="58" height="22" rx="3" fill="#0c131d" stroke="#2c3e59" stroke-width="1.1"/>
-                <rect x="92" y="276" width="12" height="8" fill="#182436" stroke="#4c6487" stroke-width=".9"/>
-                <circle cx="46" cy="280" r="2.4" fill="#ff8a1f"/>
-                <text x="67" y="283" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="6.8" fill="#9aa7b8">HID/USB</text>
-
-                <!-- TOP WIRELESS RF & PACKET CONDUIT GATEWAY -->
-                <path d="M266 108 A18 18 0 0 1 294 108" fill="none" stroke="rgba(56,189,248,.4)" stroke-width="1.2"/>
-                <path d="M259 100 A28 28 0 0 1 301 100" fill="none" stroke="rgba(56,189,248,.28)" stroke-width="1.2"/>
-                <rect x="318" y="42" width="164" height="46" rx="5" fill="#0c121c" stroke="#283952" stroke-width="1.2"/>
-                <text x="328" y="57" font-family="'JetBrains Mono',monospace" font-size="7.5" fill="#38bdf8" letter-spacing=".7">802.11 / BPF WIRE TAP</text>
-                <text x="328" y="70" font-family="'JetBrains Mono',monospace" font-size="7.2" fill="#9aa7b8">DHCP 121 · ICMPv6 RDNSS</text>
-                <text x="328" y="81" font-family="'JetBrains Mono',monospace" font-size="7.2" fill="#647182">UDP:53 vs DoH · X.509 SPKI</text>
-
-                <!-- RIGHT 3U LINUX & ZERO-TRUST HOMELAB RACK -->
-                <rect x="492" y="114" width="164" height="208" rx="6" fill="url(#xrRack)" stroke="#2c3c55" stroke-width="1.5"/>
-                <text x="504" y="130" font-family="'JetBrains Mono',monospace" font-size="7.8" fill="#9aa7b8" letter-spacing=".9">LINUX &amp; HOMELAB RACK</text>
-                <circle cx="642" cy="127" r="2.5" fill="#3ddc84"/>
-                <!-- Blade U1 -->
-                <rect x="502" y="139" width="144" height="44" rx="3" fill="#090e16" stroke="#223148" stroke-width="1"/>
-                <circle cx="512" cy="152" r="2.2" fill="#c6ff3d"/>
-                <text x="520" y="155" font-family="'JetBrains Mono',monospace" font-size="7.8" font-weight="700" fill="#eef2f7">U1 // C TCP SERVER</text>
-                <text x="510" y="168" font-family="'JetBrains Mono',monospace" font-size="7" fill="#9aa7b8">0x51525031 · pthreads · 4ms</text>
-                <text x="510" y="178" font-family="'JetBrains Mono',monospace" font-size="6.7" fill="#647182">fork/execv · Valgrind 28/28</text>
-                <!-- Blade U2 -->
-                <rect x="502" y="191" width="144" height="44" rx="3" fill="#090e16" stroke="#223148" stroke-width="1"/>
-                <circle cx="512" cy="204" r="2.2" fill="#3ddc84"/>
-                <text x="520" y="207" font-family="'JetBrains Mono',monospace" font-size="7.8" font-weight="700" fill="#eef2f7">U2 // PROXMOX + DOCKER</text>
-                <text x="510" y="220" font-family="'JetBrains Mono',monospace" font-size="7" fill="#9aa7b8">Isolated Linux VMs &amp; Labs</text>
-                <text x="510" y="230" font-family="'JetBrains Mono',monospace" font-size="6.7" fill="#647182">Pi-hole Sinkhole · Uptime Kuma</text>
-                <!-- Blade U3 -->
-                <rect x="502" y="243" width="144" height="44" rx="3" fill="#090e16" stroke="#223148" stroke-width="1"/>
-                <circle cx="512" cy="256" r="2.2" fill="#38bdf8"/>
-                <text x="520" y="259" font-family="'JetBrains Mono',monospace" font-size="7.8" font-weight="700" fill="#eef2f7">U3 // WIREGUARD MESH</text>
-                <text x="510" y="272" font-family="'JetBrains Mono',monospace" font-size="7" fill="#3ddc84">Tailscale · 0 Exposed WAN Ports</text>
-                <text x="510" y="282" font-family="'JetBrains Mono',monospace" font-size="6.7" fill="#647182">OCSF / Wazuh / Sigma Telemetry</text>
-                <!-- Rack vents -->
-                <line x1="506" y1="302" x2="642" y2="302" stroke="#1e2b3e" stroke-width="2" stroke-dasharray="6 4"/>
-                <line x1="506" y1="310" x2="642" y2="310" stroke="#1e2b3e" stroke-width="2" stroke-dasharray="6 4"/>
-
-                <!-- BOTTOM STUDIO & RELEASE PIPELINE -->
-                <rect x="184" y="350" width="268" height="44" rx="5" fill="#0c121b" stroke="#283952" stroke-width="1.2"/>
-                <text x="196" y="368" font-family="'JetBrains Mono',monospace" font-size="8" font-weight="700" fill="#c6ff3d">sh. industries // RELEASE &amp; LAB BUS</text>
-                <text x="196" y="382" font-family="'JetBrains Mono',monospace" font-size="7.2" fill="#9aa7b8">shindustries.co · stevenhainley/tap · Archive</text>
-              </g>
-
-              <!-- ANIMATED CIRCUIT TRACES PER SUBSYSTEM -->
-              <!-- Trace 01: USB-C / HID BUS -->
-              <g class="xr-trace-group" data-trace="usb" aria-hidden="true">
-                <path id="xr-path-usb" class="xr-trace" d="M 92 280 L 215 280 L 215 230"/>
-                <path class="xr-pulse" d="M 92 280 L 215 280 L 215 230"/>
-                <circle class="xr-pkt" r="3.2" fill="#c6ff3d" filter="url(#xrGlow)">
-                  <animateMotion dur="1.7s" repeatCount="indefinite" path="M 92 280 L 215 280 L 215 230"/>
-                </circle>
-              </g>
-
-              <!-- Trace 02: WI-FI / VPN / PCAP WIRE -->
-              <g class="xr-trace-group is-active" data-trace="wifi" aria-hidden="true">
-                <path id="xr-path-wifi" class="xr-trace" d="M 280 126 L 280 65 L 318 65 M 482 65 L 488 65 L 488 127 L 492 127"/>
-                <path class="xr-pulse" d="M 280 126 L 280 65 L 318 65 M 482 65 L 488 65 L 488 127 L 492 127"/>
-                <circle class="xr-pkt" r="3.4" fill="#c6ff3d" filter="url(#xrGlow)">
-                  <animateMotion dur="2.1s" repeatCount="indefinite" path="M 280 126 L 280 65 L 488 65 L 488 127"/>
-                </circle>
-              </g>
-
-              <!-- Trace 03: LINUX SOCKETS & HOMELAB RACK -->
-              <g class="xr-trace-group" data-trace="rack" aria-hidden="true">
-                <path id="xr-path-rack" class="xr-trace" d="M 358 214 L 442 214 L 502 214 M 442 214 L 442 161 L 502 161 M 442 214 L 442 265 L 502 265"/>
-                <path class="xr-pulse" d="M 358 214 L 442 214 L 502 214 M 442 214 L 442 161 L 502 161 M 442 214 L 442 265 L 502 265"/>
-                <circle class="xr-pkt" r="3.4" fill="#c6ff3d" filter="url(#xrGlow)">
-                  <animateMotion dur="1.9s" repeatCount="indefinite" path="M 358 214 L 442 214 L 442 161 L 502 161"/>
-                </circle>
-              </g>
-
-              <!-- Trace 04: SH. INDUSTRIES STUDIO & ARCHIVE -->
-              <g class="xr-trace-group" data-trace="studio" aria-hidden="true">
-                <path id="xr-path-studio" class="xr-trace" d="M 240 297 L 240 350 M 452 372 L 574 372 L 574 322"/>
-                <path class="xr-pulse" d="M 240 297 L 240 350 M 452 372 L 574 372 L 574 322"/>
-                <circle class="xr-pkt" r="3.2" fill="#c6ff3d" filter="url(#xrGlow)">
-                  <animateMotion dur="2.2s" repeatCount="indefinite" path="M 240 297 L 240 372 L 574 372 L 574 322"/>
-                </circle>
-              </g>
-
-              <!-- 4 CLICKABLE INTERACTIVE SUBSYSTEM NODES -->
-              <!-- Node 01: USB-C / HID BUS -->
-              <g class="xr-svg-node" role="button" tabindex="0" data-node="usb" aria-label="Node 01: USB-C and HID Bus (DuckyGuard 2.2 and Pico W BadUSB)">
-                <circle class="nd-ring" cx="104" cy="280" r="15"/>
-                <circle class="nd-dot" cx="104" cy="280" r="4.2"/>
-                <rect class="nd-box" x="16" y="336" width="148" height="40" rx="5"/>
-                <text class="nd-id" x="26" y="351">NODE 01 // PORT</text>
-                <text class="nd-lbl" x="26" y="366">USB-C / HID BUS</text>
-                <line x1="90" y1="336" x2="102" y2="294" stroke="rgba(198,255,61,.45)" stroke-width="1" stroke-dasharray="2 2"/>
-              </g>
-
-              <!-- Node 02: WI-FI / VPN / PCAP WIRE -->
-              <g class="xr-svg-node is-active" role="button" tabindex="0" data-node="wifi" aria-label="Node 02: Wi-Fi, VPN, and PCAP Wire (FrameEagle 0.1 and WireView PCAP Audit)">
-                <circle class="nd-ring" cx="280" cy="65" r="14"/>
-                <circle class="nd-dot" cx="280" cy="65" r="4.2"/>
-                <rect class="nd-box" x="96" y="44" width="166" height="40" rx="5"/>
-                <text class="nd-id" x="106" y="59">NODE 02 // L2-L7</text>
-                <text class="nd-lbl" x="106" y="74">WI-FI / VPN / PCAP</text>
-              </g>
-
-              <!-- Node 03: LINUX SOCKETS & HOMELAB RACK -->
-              <g class="xr-svg-node" role="button" tabindex="0" data-node="rack" aria-label="Node 03: Linux Sockets and Homelab Rack (Multi-Threaded C TCP Server and Zero-Trust Homelab)">
-                <circle class="nd-ring" cx="442" cy="214" r="14"/>
-                <circle class="nd-dot" cx="442" cy="214" r="4.2"/>
-                <rect class="nd-box" x="498" y="44" width="158" height="40" rx="5"/>
-                <text class="nd-id" x="508" y="59">NODE 03 // UPLINK</text>
-                <text class="nd-lbl" x="508" y="74">LINUX &amp; HOMELAB</text>
-                <line x1="577" y1="84" x2="577" y2="114" stroke="rgba(56,189,248,.35)" stroke-width="1" stroke-dasharray="2 2"/>
-              </g>
-
-              <!-- Node 04: SH. INDUSTRIES STUDIO & ARCHIVE -->
-              <g class="xr-svg-node" role="button" tabindex="0" data-node="studio" aria-label="Node 04: sh. industries Studio and Published Archive">
-                <circle class="nd-ring" cx="240" cy="350" r="13"/>
-                <circle class="nd-dot" cx="240" cy="350" r="4"/>
-                <rect class="nd-box" x="476" y="346" width="180" height="40" rx="5"/>
-                <text class="nd-id" x="486" y="361">NODE 04 // STUDIO</text>
-                <text class="nd-lbl" x="486" y="376">SH. TAP &amp; ARCHIVE</text>
-              </g>
-            </svg>
-          </div>
-
-          <!-- 4-Node Quick Bar for Touch / Keyboard Parity -->
-          <div class="xr-nodes" role="group" aria-label="Subsystem X-Ray nodes">
-            <button type="button" class="xr-nbtn" data-node="usb" aria-pressed="false">
-              <span class="nk"><b>NODE 01</b><span>2 BUILDS</span></span>
-              <span class="nt">USB-C / HID Bus</span>
-            </button>
-            <button type="button" class="xr-nbtn" data-node="wifi" aria-pressed="true">
-              <span class="nk"><b>NODE 02</b><span>2 BUILDS</span></span>
-              <span class="nt">Wi-Fi / VPN / PCAP</span>
-            </button>
-            <button type="button" class="xr-nbtn" data-node="rack" aria-pressed="false">
-              <span class="nk"><b>NODE 03</b><span>2 BUILDS</span></span>
-              <span class="nt">Linux &amp; Homelab</span>
-            </button>
-            <button type="button" class="xr-nbtn" data-node="studio" aria-pressed="false">
-              <span class="nk"><b>NODE 04</b><span>2 BUILDS</span></span>
-              <span class="nt">sh. Studio &amp; Archive</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Integrated Operator Shell -->
-        <div class="xr-cli" id="xr-cli" aria-label="Interactive X-Ray operator shell">
-          <div class="cli-head">
-            <b><i></i>OPERATOR SHELL // X-RAY TELEMETRY BUS</b>
-            <span>TYPE "help" OR CLICK A COMMAND</span>
-          </div>
-          <div class="cli-out" id="cli-out" aria-live="polite">
-            <div class="dim">[SYS] Perimeter X-Ray online. 4 subsystem nodes / 8 engineering dossiers indexed.</div>
-            <div class="dim">[SYS] Try "inspect frameeagle", "inspect duckyguard", "brew", "limits", or "help".</div>
-          </div>
-          <form class="cli-bar" id="cli-form">
-            <label class="cli-ps1" for="cli-in">steven@xray-lab:~$</label>
-            <input id="cli-in" type="text" placeholder="inspect frameeagle" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Enter X-Ray operator shell command">
-            <button class="cli-run" type="submit">RUN</button>
-          </form>
-          <div class="cli-pills" role="group" aria-label="Quick operator shell commands">
-            <button type="button" class="cli-pill" data-cmd="inspect frameeagle">&gt; inspect frameeagle</button>
-            <button type="button" class="cli-pill" data-cmd="inspect duckyguard">&gt; inspect duckyguard</button>
-            <button type="button" class="cli-pill" data-cmd="inspect wireview">&gt; inspect wireview</button>
-            <button type="button" class="cli-pill" data-cmd="inspect tcpserver">&gt; inspect tcpserver</button>
-            <button type="button" class="cli-pill" data-cmd="brew">&gt; brew</button>
-            <button type="button" class="cli-pill" data-cmd="limits">&gt; limits</button>
-            <button type="button" class="cli-pill" data-cmd="whoami">&gt; whoami</button>
-            <button type="button" class="cli-pill" data-cmd="help">&gt; help</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- RIGHT: 1-CLICK ALL-PROJECT TABS + LIVE ENGINEERING DOSSIER -->
-      <div class="xr-right" id="xr-dossier-wrap">
-        <div class="xr-tabs-label">
-          <span>DIRECT DOSSIER INDEX // ALL 8 BUILDS</span>
-          <span>[1-CLICK ACCESS]</span>
-        </div>
-        <div class="xr-tabs" id="xr-tabs" role="tablist" aria-label="Engineering project dossiers"></div>
-
-        <article class="xr-dossier" id="xr-dossier" aria-live="polite"></article>
+    <div class="work-head">
+      <div>
+        <div class="eyebrow">Selected Work</div>
+        <h2>Things I've<br>built.</h2>
+        <p class="sec-sub vm-plain">Select any project on the left to see the real-world problem it solves—and open Technical Specs anytime to inspect the code, packet math, and hardware tests underneath.</p>
+        <p class="sec-sub vm-tech">Select any build on the left to inspect its systems architecture, sanitizer &amp; hardware benchmarks, and open-source release artifacts.</p>
       </div>
     </div>
 
-    <!-- Pre-built Rich Media Store Mounted Into Active Dossier -->
+    <div class="split-stage">
+      <div class="work-index" id="work-index" role="tablist" aria-label="Selected projects"></div>
+      <article class="stage-card" id="stage-card" aria-live="polite"></article>
+    </div>
+
+    <!-- Pre-built Rich Media Store Mounted Cleanly When Selected -->
     <div id="xr-media-store" hidden>
       <div class="xr-m" data-for="duckyguard">
         <div class="xr-shots-grid">
-          <figure class="shot"><img data-src="assets/duckyguard-overview.webp" width="1200" height="820" alt="DuckyGuard 2.2 Overview window showing live keystroke timing callouts and Protected status."><figcaption>01 // Live CGEvent cadence &amp; key-release duration telemetry.</figcaption></figure>
-          <figure class="shot"><img data-src="assets/duckyguard-hold.webp" width="1200" height="820" alt="DuckyGuard 2.2 holding a newly connected Flipper Zero at 0 keys leaked until trackpad approval."><figcaption>02 // Connection-time hold isolating a Flipper Zero at 0/124 keys.</figcaption></figure>
+          <figure class="shot"><img data-src="assets/duckyguard-overview.webp" width="1200" height="820" alt="DuckyGuard Overview window showing Protected status while typing normally."><figcaption>Quiet menu-bar monitor measuring finger press timing in real time.</figcaption></figure>
+          <figure class="shot"><img data-src="assets/duckyguard-hold.webp" width="1200" height="820" alt="DuckyGuard holding a newly connected Flipper Zero at 0 keys leaked until trackpad approval."><figcaption>Freezing a newly plugged-in Flipper Zero at 0 characters leaked.</figcaption></figure>
         </div>
       </div>
 
@@ -1172,9 +738,9 @@ footer span{color:var(--fg-dim)}
                   <div class="ds">EDUCATION</div>
                   <p><b>Worcester Polytechnic Institute</b> - B.S. Cybersecurity, Law &amp; Tech minor. GPA 3.7 (Dean's List), May 2029.</p>
                   <div class="ds">SKILLS</div>
-                  <p>C/C++20, Python (PyObjC, pytest), libpcap, BSD PF_ROUTE, CGEvent/IOKit, OpenSSL/DoH, ASan/Valgrind, Security+ (In Progress)</p>
+                  <p>C/C++20, Python (PyObjC, pytest), libpcap, BSD PF_ROUTE, CGEvent/IOKit, OpenSSL/DoH, ASan/Valgrind</p>
                   <div class="ds">PROJECTS</div>
-                  <p><b>FrameEagle</b> (C++20 Wi-Fi/VPN guard) &middot; <b>DuckyGuard 2.2</b> (0/124 leaked) &middot; <b>WireView</b> (C++17 PCAP) &middot; <b>CS 3516 C Server</b> (28/28).</p>
+                  <p><b>FrameEagle</b> (Wi-Fi/VPN check) · <b>DuckyGuard</b> (USB hold) · <b>WireView</b> (PCAP) · <b>C TCP Server</b> (28/28).</p>
                   <a class="dlink" href="assets/Steven-Hainley-Resume.pdf" target="_blank" rel="noopener noreferrer">Open full resume PDF</a>
                 </div></div>
                 <div class="glass"></div>
@@ -1193,33 +759,28 @@ footer span{color:var(--fg-dim)}
             <g class="pico"><polygon points="332.6,219.7 340.2,220.1 337.2,221.1 329.6,220.7" fill="#20252c"/><polygon points="329.6,225.6 337.2,226.0 337.2,221.1 329.6,220.7" fill="#171c22" stroke="#3a414a" stroke-width="0.8"/><polygon points="383.6,229.8 383.6,217.6 374.4,220.8 374.4,233.0" fill="url(#acS)" stroke="#cdd8dd" stroke-width="0.7" stroke-opacity=".5"/><polygon points="383.6,229.8 383.6,226.2 374.4,229.3 374.4,233.0" fill="url(#acS)" stroke="#eef5f8" stroke-width="0.7" stroke-opacity=".55"/><polygon points="383.6,226.2 383.6,225.3 374.4,228.5 374.4,229.3" fill="#0b0f13"/><polygon points="383.6,225.3 383.6,222.1 374.4,225.3 374.4,228.5" fill="#0f3f24" stroke="#1d6b3c" stroke-width="0.5"/><polygon points="383.6,222.1 383.6,221.3 374.4,224.5 374.4,225.3" fill="#0b0f13"/><polygon points="383.6,221.3 383.6,217.6 374.4,220.8 374.4,224.5" fill="url(#acS)" stroke="#eef5f8" stroke-width="0.7" stroke-opacity=".55"/><polygon points="333.3,230.7 374.4,233.0 374.4,229.3 333.3,227.0" fill="url(#acF)" stroke="#eef5f8" stroke-width="0.7" stroke-opacity=".55"/><polygon points="333.3,227.0 374.4,229.3 374.4,228.5 333.3,226.2" fill="#0b0f13"/><polygon points="333.3,226.2 374.4,228.5 374.4,225.3 333.3,223.0" fill="#0f3f24" stroke="#1d6b3c" stroke-width="0.5"/><polygon points="333.3,223.0 374.4,225.3 374.4,224.5 333.3,222.2" fill="#0b0f13"/><polygon points="333.3,222.2 374.4,224.5 374.4,220.8 333.3,218.5" fill="url(#acF)" stroke="#eef5f8" stroke-width="0.7" stroke-opacity=".55"/><polygon points="342.5,215.3 383.6,217.6 374.4,220.8 333.3,218.5" fill="url(#acT)" stroke="#f2f8fb" stroke-width="0.9" stroke-opacity=".8"/><circle cx="337.9" cy="224.9" r="1.2" fill="#e7b63a"/><circle cx="341.4" cy="225.1" r="1.2" fill="#e7b63a"/><circle cx="345.0" cy="225.3" r="1.2" fill="#e7b63a"/><circle cx="348.5" cy="225.5" r="1.2" fill="#e7b63a"/><circle cx="352.1" cy="225.7" r="1.2" fill="#e7b63a"/><circle cx="355.6" cy="225.9" r="1.2" fill="#e7b63a"/><circle cx="359.2" cy="226.1" r="1.2" fill="#e7b63a"/><circle cx="362.7" cy="226.3" r="1.2" fill="#e7b63a"/><circle cx="366.3" cy="226.5" r="1.2" fill="#e7b63a"/><circle cx="369.8" cy="226.7" r="1.2" fill="#e7b63a"/><line x1="345.1" y1="216.0" x2="345.1" y2="211.1" stroke="#9aa0a8" stroke-width="2.4" stroke-linecap="round"/><circle cx="345.1" cy="211.1" r="1.9" fill="#dce1e7" stroke="#6f767e" stroke-width="0.6"/><line x1="378.6" y1="217.9" x2="378.6" y2="213.0" stroke="#9aa0a8" stroke-width="2.4" stroke-linecap="round"/><circle cx="378.6" cy="213.0" r="1.9" fill="#dce1e7" stroke="#6f767e" stroke-width="0.6"/><line x1="338.4" y1="218.3" x2="338.4" y2="213.4" stroke="#9aa0a8" stroke-width="2.4" stroke-linecap="round"/><circle cx="338.4" cy="213.4" r="1.9" fill="#dce1e7" stroke="#6f767e" stroke-width="0.6"/><line x1="371.8" y1="220.2" x2="371.8" y2="215.3" stroke="#9aa0a8" stroke-width="2.4" stroke-linecap="round"/><circle cx="371.8" cy="215.3" r="1.9" fill="#dce1e7" stroke="#6f767e" stroke-width="0.6"/><circle class="led" cx="342.0" cy="218.3" r="2.8"/></g>
           </svg>
         </div>
-        <div class="prints">
-          <figure class="print" style="--r:-2.5deg"><span class="tape"></span><picture><source data-srcset="assets/badusb-photo-top.webp" type="image/webp"><img data-src="assets/badusb-photo-top.jpg" alt="Cased Raspberry Pi Pico W BadUSB on a desk" width="960" height="720"></picture><figcaption>01 // PICO W HARDWARE</figcaption></figure>
-          <figure class="print" style="--r:2deg"><span class="tape"></span><picture><source data-srcset="assets/badusb-photo-side.webp" type="image/webp"><img data-src="assets/badusb-photo-side.jpg" alt="Cased BadUSB with braided USB cable" width="960" height="540"></picture><figcaption>02 // ACRYLIC ENCLOSURE</figcaption></figure>
-        </div>
       </div>
 
       <div class="xr-m" data-for="homelab">
-        <figure class="shot"><img data-src="assets/homelab-setup.webp" alt="Self-hosted homelab rack and monitoring display"><figcaption>Proxmox VE + Docker + Tailscale + Pi-hole monitoring console.</figcaption></figure>
+        <figure class="shot"><img data-src="assets/homelab-setup.webp" alt="Self-hosted Linux server and monitoring display"><figcaption>Private Linux server rack running isolated test VMs and network-wide ad/tracker filtering.</figcaption></figure>
       </div>
 
       <div class="xr-m" data-for="archive">
         <div class="archive-grid">
           <div>
             <div class="frame"><a href="https://pressbooks.pub/climatelessonsvol2/" target="_blank" rel="noopener noreferrer"><img data-src="assets/climate-book.webp" alt="Cover of Climate Lessons: Volume 2"></a></div>
-            <p class="hint">CLIMATE LESSONS: VOL. 2</p>
+            <p class="hint">Climate Lessons: Vol. 2</p>
           </div>
           <div>
             <div class="frame flip" tabindex="0" id="flip"><div class="in"><img data-src="assets/controller-front.jpg" alt="Custom PS5 controller, front"><img class="back" data-src="assets/controller-back.jpg" alt="Custom PS5 controller, back with OLED and paddles"></div></div>
-            <p class="hint">[TAP / HOVER TO FLIP PS5 MOD]</p>
+            <p class="hint">Tap or hover to flip PS5 mod</p>
           </div>
           <div>
             <figure class="glimwin">
-              <div class="tb" aria-hidden="true"><i></i><i></i><i></i><span>glim - lab</span></div>
-              <div class="pane"><video id="glimvid" muted loop playsinline preload="none" data-poster="assets/glim-lab-poster.jpg" aria-label="Glim archived lab simulator preview"><source data-src="assets/glim-lab-loop.webm" type="video/webm"><source data-src="assets/glim-lab-loop.mp4" type="video/mp4"></video></div>
-              <figcaption class="sb"><span>glim@lab:~</span><b>[ARCHIVE]</b></figcaption>
+              <div class="tb" aria-hidden="true"><i></i><i></i><i></i><span>glim</span></div>
+              <div class="pane"><video id="glimvid" muted loop playsinline preload="none" data-poster="assets/glim-lab-poster.jpg" aria-label="Glim archived concept preview"><source data-src="assets/glim-lab-loop.webm" type="video/webm"><source data-src="assets/glim-lab-loop.mp4" type="video/mp4"></video></div>
             </figure>
-            <p class="hint">GLIM LAB PROTOTYPE</p>
+            <p class="hint">Glim concept app</p>
           </div>
         </div>
       </div>
@@ -1229,41 +790,55 @@ footer span{color:var(--fg-dim)}
 
 <section class="xp" id="xp">
   <div class="wrap">
-    <div class="eyebrow">02 // OPERATOR RECORD &amp; SIGNAL MATRIX</div>
-    <h2>Education &amp;<br>experience.</h2>
+    <div class="eyebrow">Experience &amp; Education</div>
+    <h2>Where I've<br>worked.</h2>
     <div class="xp-grid">
       <div class="tl">
         <article class="active reveal">
-          <div class="when"><span>AUG 2025 - PRESENT</span><span class="badge">ACTIVE // FOUNDER</span></div>
-          <h3>Founder &amp; Developer - sh. industries</h3>
-          <p>I run <a href="https://shindustries.co/" target="_blank" rel="noopener noreferrer">shindustries.co</a> alongside WPI as an independent security and software studio. Shipped <a href="https://shindustries.co/duckyguard/" target="_blank" rel="noopener noreferrer">DuckyGuard 2.2</a> (MIT-licensed macOS BadUSB defense) and <a href="https://github.com/stevenhainley/frameeagle" target="_blank" rel="noopener noreferrer">FrameEagle 0.1</a> (C++20 Wi-Fi trust &amp; VPN-decloak auditor), distributed via my official Homebrew tap (<a href="https://github.com/stevenhainley/homebrew-tap" target="_blank" rel="noopener noreferrer">stevenhainley/tap</a>) with SHA-256 artifact verification and CodeRabbit static review.</p>
+          <div class="when"><span>August 2025 – Present</span><span class="badge">Founder</span></div>
+          <h3>Founder &amp; Developer · sh. industries</h3>
+          <p class="vm-plain">I run <a href="https://shindustries.co/" target="_blank" rel="noopener noreferrer">shindustries.co</a> alongside college as an independent Massachusetts software studio. Designed, built, and released <a href="https://shindustries.co/duckyguard/" target="_blank" rel="noopener noreferrer">DuckyGuard</a> (protects Macs from fake USB cables) and <a href="https://shindustries.co/frameeagle/" target="_blank" rel="noopener noreferrer">FrameEagle</a> (scores public Wi-Fi and VPN safety from 0 to 100)—both free and open-source.</p>
+          <p class="vm-tech">Operate <a href="https://shindustries.co/" target="_blank" rel="noopener noreferrer">shindustries.co</a> alongside WPI. Engineered and shipped <a href="https://shindustries.co/duckyguard/" target="_blank" rel="noopener noreferrer">DuckyGuard 2.2</a> (PyObjC/Quartz CGEvent/IOKit macOS BadUSB blocker, 148 tests) and <a href="https://github.com/stevenhainley/frameeagle" target="_blank" rel="noopener noreferrer">FrameEagle 0.1</a> (98.6% C++20 Wi-Fi trust &amp; CVE-2024-3661 VPN-decloak verifier), packaged via my official Homebrew tap (<a href="https://github.com/stevenhainley/homebrew-tap" target="_blank" rel="noopener noreferrer">stevenhainley/tap</a>) with SHA-256 verification and CodeRabbit security review.</p>
         </article>
+
         <article class="edu reveal">
-          <div class="when"><span>EXPECTED MAY 2029 // WORCESTER, MA</span><span class="badge">WPI // BS CYBER</span></div>
+          <div class="when"><span>Expected May 2029 · Worcester, MA</span><span class="badge">B.S. Cybersecurity</span></div>
           <h3>Worcester Polytechnic Institute</h3>
-          <p>B.S. Cybersecurity, minor in Law &amp; Technology. GPA 3.7, Dean's List (Fall 2025), and WPI Presidential Scholarship. Coursework includes Computer Networks (C/C++, POSIX sockets, libpcap, CloudLab routing &amp; TCP congestion control), Digital Circuit Design (Verilog RTL, Xilinx Vivado), and Legal Environment of Business Decisions (Spring 2027: Intro to Security, Software Reverse Engineering, and Advanced FPGA System Design). Club Golf, Green Team, Women in Cyber Security (WiCyS).</p>
+          <p class="vm-plain">B.S. in Cybersecurity with a minor in Law &amp; Technology. 3.7 GPA, Dean's List, and WPI Presidential Scholarship. Co-authored three published chapters in <i>Climate Lessons: Volume 2</i>. Active in WPI Club Golf, Green Team, and Women in Cyber Security (WiCyS).</p>
+          <p class="vm-tech">B.S. Cybersecurity, Law &amp; Technology minor · 3.7 GPA · Dean's List · Presidential Scholarship. Coursework: Computer Networks (C/C++, POSIX sockets, libpcap, Valgrind, tcpdump), Digital Circuit Design (Verilog RTL, Xilinx Vivado), Legal Environment of Business Decisions. Spring 2027: Intro to Security, Software Reverse Engineering, Advanced FPGA System Design.</p>
         </article>
+
         <article class="past reveal">
-          <div class="when"><span>JUN 2023 - AUG 2026 // CANTON, MA</span></div>
-          <h3>HVAC Field Assistant, Hurley Mechanical</h3>
-          <p>Worked alongside a senior technician on residential and commercial systems: installation, diagnostics, maintenance, and repairs on commercial rooftop units (RTUs), electrical controls, and attic ductwork.</p>
+          <div class="when"><span>June 2023 – August 2026 · Canton, MA</span></div>
+          <h3>HVAC Field Assistant · Hurley Mechanical</h3>
+          <p>Worked alongside a senior technician installing, diagnosing, and repairing residential and commercial heating and cooling systems—including commercial rooftop units, electrical controls, and attic ductwork.</p>
         </article>
+
         <article class="past reveal">
-          <div class="when"><span>AUG 2024 - JUL 2026 // PLYMOUTH, MA</span></div>
-          <h3>Retail Sales Associate, Plimoth Patuxet Museums</h3>
-          <p>Helped visitors in the museum shops, kept stock displays organized, and handled high-volume point-of-sale checkout.</p>
+          <div class="when"><span>August 2024 – July 2026 · Plymouth, MA</span></div>
+          <h3>Retail Sales Associate · Plimoth Patuxet Museums</h3>
+          <p>Helped museum visitors, kept displays stocked and organized, and ran point-of-sale checkout during peak tourist seasons.</p>
         </article>
       </div>
 
       <div class="skills">
         <div class="skill-card reveal">
-          <div class="skill-head"><b>01 // LANGUAGES &amp; BUILD SYSTEMS</b><i></i></div>
-          <div class="chips">
+          <div class="skill-head"><span>Core Languages &amp; Engineering</span><i></i></div>
+          <div class="chips vm-plain">
+            <span class="sig">C &amp; Modern C++</span>
+            <span class="sig">Python &amp; macOS Apps</span>
+            <span class="sig">Product &amp; Security UX</span>
+            <span>Web Design (HTML / CSS / JS)</span>
+            <span>Automated Testing</span>
+            <span>Hardware Prototyping</span>
+            <span>Linux &amp; macOS</span>
+          </div>
+          <div class="chips vm-tech">
             <span class="sig">C++20 / C++17 (STL)</span>
             <span class="sig">C (POSIX / pthreads)</span>
             <span class="sig">Python (PyObjC)</span>
             <span>CMake</span>
-            <span>pytest / Hypothesis</span>
+            <span>pytest &amp; Hypothesis</span>
             <span>CircuitPython</span>
             <span>Verilog HDL</span>
             <span>Bash / Shell</span>
@@ -1271,43 +846,58 @@ footer span{color:var(--fg-dim)}
             <span>JavaScript / HTML / CSS</span>
           </div>
         </div>
+
         <div class="skill-card reveal">
-          <div class="skill-head"><b>02 // DETECTION, ENDPOINT &amp; CRYPTO</b><i></i></div>
-          <div class="chips">
-            <span class="sec">MITRE ATT&amp;CK / Sigma / Wazuh / OCSF</span>
-            <span class="sec">Quartz CGEvent / IOKit</span>
-            <span class="sec">X.509 SPKI / DoH</span>
+          <div class="skill-head"><span>Endpoint &amp; Hardware Security</span><i></i></div>
+          <div class="chips vm-plain">
+            <span class="sec">Mac USB &amp; Port Protection</span>
+            <span class="sec">Hardware Testing (Flipper Zero)</span>
+            <span class="sec">Threat Modeling</span>
+            <span>Encrypted Certificates &amp; DNS</span>
+            <span>Memory-Safe Code Audits</span>
+            <span class="sec">CompTIA Security+ (In Progress)</span>
+          </div>
+          <div class="chips vm-tech">
+            <span class="sec">MITRE ATT&amp;CK · Sigma · Wazuh · OCSF</span>
+            <span class="sec">Quartz CGEvent &amp; IOKit HID</span>
+            <span class="sec">X.509 SPKI &amp; DoH</span>
             <span>YARA</span>
-            <span>ASan / UBSan / Valgrind</span>
-            <span>USB HID Injection</span>
+            <span>ASan · UBSan · Valgrind</span>
             <span>Flipper Zero &amp; Pico W</span>
             <span>Xilinx Vivado (FPGA)</span>
             <span class="sec">Security+ (In Progress)</span>
           </div>
         </div>
+
         <div class="skill-card reveal">
-          <div class="skill-head"><b>03 // NETWORKS &amp; INFRASTRUCTURE</b><i></i></div>
-          <div class="chips">
-            <span class="sig">libpcap / BPF / Wireshark</span>
-            <span class="sig">BSD PF_ROUTE</span>
+          <div class="skill-head"><span>Networks &amp; Private Infrastructure</span><i></i></div>
+          <div class="chips vm-plain">
+            <span class="sig">Public Wi-Fi &amp; VPN Verification</span>
+            <span class="sig">Network Traffic Analysis</span>
+            <span>Self-Hosted Linux Servers</span>
+            <span>Private WireGuard Networking</span>
+            <span>DNS Ad &amp; Tracker Filtering</span>
+          </div>
+          <div class="chips vm-tech">
+            <span class="sig">libpcap · BPF · Wireshark</span>
+            <span class="sig">BSD PF_ROUTE Sockets</span>
             <span class="sig">DHCP / ICMPv6 / DNS Wire Parsing</span>
             <span>TCP/IP &amp; UDP Sockets</span>
-            <span>tcpdump / tshark / strace</span>
+            <span>tcpdump · tshark · strace</span>
             <span>Proxmox VE &amp; Docker</span>
-            <span>Tailscale (WireGuard)</span>
-            <span>Pi-hole DNS Sinkhole</span>
-            <span>Linux / macOS / Windows</span>
+            <span>Tailscale (WireGuard) &amp; Pi-hole</span>
           </div>
         </div>
+
         <div class="skill-card reveal">
-          <div class="skill-head"><b>04 // ENGINEERING WORKFLOW &amp; UX</b><i></i></div>
+          <div class="skill-head"><span>Shipping &amp; Product Craft</span><i></i></div>
           <div class="chips">
-            <span class="ai">Product &amp; Security UX</span>
+            <span class="ai">Security Product Design</span>
+            <span class="ai">Plain-English Security UX</span>
             <span class="ai">Homebrew Tap Packaging</span>
-            <span class="ai">CodeRabbit Security Review</span>
+            <span>SHA-256 Release Verification</span>
+            <span>CodeRabbit Static Review</span>
             <span>GitHub Actions CI</span>
-            <span>SHA-256 Release Signing</span>
-            <span>Claude Code &amp; MCP</span>
             <span>Playwright</span>
           </div>
         </div>
@@ -1318,33 +908,26 @@ footer span{color:var(--fg-dim)}
 
 <section class="off" id="off">
   <div class="wrap">
-    <div class="eyebrow">03 // OFF THE CLOCK</div>
-    <h2>Golf &amp;<br>video games.</h2>
-    <p class="sub">Golf has been part of my life since high school, and I play Club Golf at WPI. Gaming is usually Call of Duty or Skate. I also like hiking, basketball, cars, and Star Wars. And I'm a cat person.</p>
-    <div class="film-bar" aria-hidden="true">
-      <span>CONTACT SHEET // ROLL-04 // 35MM</span>
-      <b>DARKROOM ARCHIVE [4 FRAMES]</b>
-    </div>
-    <div class="roll">
-      <figure class="reveal">
-        <div class="frame-meta"><b>FRAME 01A</b><span>1/500S</span></div>
-        <div class="frame-img"><img src="assets/instagram-lakeside.jpg" alt="By the water" loading="lazy" style="object-position:50% 25%"></div>
-        <figcaption><span>BY THE WATER</span><span>EXP-01</span></figcaption>
+    <div class="eyebrow">Outside of Work</div>
+    <h2>Golf &amp;<br>life offline.</h2>
+    <p class="sec-sub">Golf has been part of my life since captaining varsity golf in high school, and I play Club Golf at WPI. Off the course, it's usually Call of Duty or Skate, hiking, basketball, cars, Star Wars—and I'm definitely a cat person.</p>
+
+    <div class="photo-grid">
+      <figure class="photo-card reveal">
+        <div class="photo-img"><img src="assets/instagram-lakeside.jpg" alt="By the water" loading="lazy" style="object-position:50% 25%"></div>
+        <figcaption>By the water</figcaption>
       </figure>
-      <figure class="reveal">
-        <div class="frame-meta"><b>FRAME 02A</b><span>1/250S</span></div>
-        <div class="frame-img"><img src="assets/golf-sunset.jpg" alt="Golf course at sunset" loading="lazy" style="object-position:50% 35%"></div>
-        <figcaption><span>AT SUNSET</span><span>EXP-02</span></figcaption>
+      <figure class="photo-card reveal">
+        <div class="photo-img"><img src="assets/golf-sunset.jpg" alt="Golf course at sunset" loading="lazy" style="object-position:50% 35%"></div>
+        <figcaption>Sunset round</figcaption>
       </figure>
-      <figure class="reveal">
-        <div class="frame-meta"><b>FRAME 03A</b><span>1/125S</span></div>
-        <div class="frame-img"><img src="assets/instagram-travel.jpg" alt="In Las Vegas for Dell World" loading="lazy" style="object-position:50% 45%"><span class="stub"><small>ADMIT ONE / LAS VEGAS</small><b>DELL WORLD</b></span></div>
-        <figcaption><span>VEGAS // DELL WORLD</span><span>EXP-03</span></figcaption>
+      <figure class="photo-card reveal">
+        <div class="photo-img"><img src="assets/instagram-travel.jpg" alt="In Las Vegas for Dell World" loading="lazy" style="object-position:50% 45%"></div>
+        <figcaption>Las Vegas · Dell Technologies World</figcaption>
       </figure>
-      <figure class="reveal">
-        <div class="frame-meta"><b>FRAME 04A</b><span>1/800S</span></div>
-        <div class="frame-img"><img src="assets/golf-fairway.jpg" alt="Down the fairway" loading="lazy" style="object-position:35% 30%"></div>
-        <figcaption><span>DOWN THE FAIRWAY</span><span>EXP-04</span></figcaption>
+      <figure class="photo-card reveal">
+        <div class="photo-img"><img src="assets/golf-fairway.jpg" alt="Down the fairway" loading="lazy" style="object-position:35% 30%"></div>
+        <figcaption>Down the fairway</figcaption>
       </figure>
     </div>
   </div>
@@ -1353,31 +936,64 @@ footer span{color:var(--fg-dim)}
 <section class="contact" id="contact">
   <div class="wrap">
     <div class="contact-box reveal">
-      <div class="eyebrow">04 // OPEN CHANNEL</div>
+      <div class="eyebrow">Get in Touch</div>
       <h2>Let's <span>talk.</span></h2>
-      <p class="sub">I'm a U.S. Citizen actively looking for Summer 2027 security engineering, detection engineering, and C/C++ systems internships. If your team is hiring — or you want to talk packet dissectors, endpoint defense, or hardware — reach out directly.</p>
+      <p class="sec-sub vm-plain">I'm looking for Summer 2027 internships in security, software engineering, and product-minded security teams—or always happy to chat about Mac tools, hardware projects, and design.</p>
+      <p class="sec-sub vm-tech">U.S. Citizen seeking Summer 2027 internships in security engineering, detection engineering, endpoint defense, and C/C++ systems. Reach out directly anytime.</p>
       <div>
         <button type="button" class="copy-pill" id="copy-email" aria-live="polite">
           <span>stevenhainley@gmail.com</span>
-          <span class="copy-tag" id="copy-tag">[COPY]</span>
+          <span class="copy-tag" id="copy-tag">Copy email</span>
         </button>
       </div>
       <div class="ctas">
-        <a class="btn" href="mailto:stevenhainley@gmail.com">EMAIL</a>
-        <a class="btn ghost" href="https://www.linkedin.com/in/steven-hainley-836262268/" target="_blank" rel="noopener noreferrer">LINKEDIN</a>
-        <a class="btn ghost" href="https://github.com/stevenhainley" target="_blank" rel="noopener noreferrer">GITHUB</a>
-        <a class="btn ghost" href="assets/Steven-Hainley-Resume.pdf" target="_blank" rel="noopener noreferrer">RESUME PDF</a>
+        <a class="btn" href="mailto:stevenhainley@gmail.com">Send Email</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/steven-hainley-836262268/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a class="btn ghost" href="https://github.com/stevenhainley" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="btn ghost" href="assets/Steven-Hainley-Resume.pdf" target="_blank" rel="noopener noreferrer">Resume (PDF)</a>
       </div>
     </div>
   </div>
 </section>
 </main>
-<footer><span>&copy; 2026 STEVEN HAINLEY</span> // WPI CYBERSECURITY '29 // <a href="https://shindustries.co/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:3px">SH. INDUSTRIES</a></footer>
+
+<footer><span>© 2026 Steven Hainley</span> · WPI Cybersecurity '29 · <a href="https://shindustries.co/" target="_blank" rel="noopener noreferrer">sh. industries</a></footer>
 
 <script>
 (()=>{
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const coarse=matchMedia('(pointer: coarse)').matches;
+const MODE_KEY='sh_net_mode';
+
+// Dual-Mode Controller (Everyday <-> Recruiter / Tech)
+function isTechMode(){
+  return document.documentElement.classList.contains('tech-mode');
+}
+function setViewMode(mode,syncUrl){
+  const tech=mode==='tech';
+  document.documentElement.classList.toggle('tech-mode',tech);
+  document.body.classList.toggle('tech-mode',tech);
+  try{sessionStorage.setItem(MODE_KEY,tech?'tech':'plain');}catch(e){}
+  if(syncUrl){
+    try{
+      const u=new URL(window.location.href);
+      if(tech){u.searchParams.set('view','recruiter');u.searchParams.delete('mode');}
+      else{u.searchParams.delete('view');u.searchParams.delete('mode');}
+      history.replaceState(null,'',u.pathname+u.search+u.hash);
+    }catch(e){}
+  }
+  document.querySelectorAll('[data-set-mode]').forEach(btn=>{
+    if(btn.hasAttribute('aria-pressed')){
+      btn.setAttribute('aria-pressed',String(btn.dataset.setMode===(tech?'tech':'plain')));
+    }
+  });
+  if(typeof window.__refreshStage==='function')window.__refreshStage();
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-set-mode]');
+  if(!t)return;
+  setViewMode(t.dataset.setMode==='tech'?'tech':'plain',true);
+});
 
 // Mobile menu drawer
 const navToggle=document.getElementById('nav-toggle'),navDrawer=document.getElementById('nav-drawer');
@@ -1385,18 +1001,18 @@ if(navToggle&&navDrawer){
   navToggle.addEventListener('click',()=>{
     const open=navDrawer.classList.toggle('open');
     navToggle.setAttribute('aria-expanded',String(open));
-    navToggle.textContent=open?'[CLOSE]':'[MENU]';
+    navToggle.textContent=open?'Close':'Menu';
   });
   navDrawer.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
     navDrawer.classList.remove('open');
     navToggle.setAttribute('aria-expanded','false');
-    navToggle.textContent='[MENU]';
+    navToggle.textContent='Menu';
   }));
 }
 
 // Volumetric cursor spotlight
 if(!reduce&&!coarse){
-  let tx=50,ty=22,cx=50,cy=22,glowRaf=0;
+  let tx=50,ty=20,cx=50,cy=20,glowRaf=0;
   const root=document.documentElement;
   const stepGlow=()=>{
     cx+=(tx-cx)*0.12;cy+=(ty-cy)*0.12;
@@ -1412,62 +1028,13 @@ if(!reduce&&!coarse){
   },{passive:true});
 }
 
-// Live Eastern clock
-const clockEl=document.getElementById('est-clock');
-if(clockEl){
-  const fmt=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
-  const tickClock=()=>{clockEl.textContent='EST // '+fmt.format(new Date());};
-  tickClock();setInterval(tickClock,1000);
-}
-
-// Telemetry ticker
-const tickerEl=document.getElementById('t1');
-if(tickerEl){
-  const items=[
-    ['01','FRAMEEAGLE 0.1','C++20 WI-FI & VPN GUARD','lim'],
-    ['02','DUCKYGUARD 2.2','0/124 FLIPPER KEYS LEAKED','amb'],
-    ['03','WIREVIEW PCAP','7 MEMORY & WIRE FIXES','cyn'],
-    ['04','CS 3516 C TCP SERVER','9,001 -> 4 MS · 28/28',''],
-    ['05','STEVENHAINLEY/TAP','HOMEBREW MIT OSS','lim'],
-    ['06',"WPI CYBER '29",'3.7 GPA · U.S. CITIZEN','cyn']
-  ];
-  const row=items.map(([idx,label,badge,cls])=>`<span><b class="idx">${idx} //</b> ${label} <em class="tag ${cls}">[${badge}]</em></span>`).join('');
-  tickerEl.innerHTML=row+row+row+row;
-}
-
-// Hero rotating status lines in Operator Specimen
-const specLine=document.getElementById('spec-line'),specPips=document.getElementById('spec-pips');
-const statusLines=[
-  'FRAMEEAGLE 0.1 / C++20 WI-FI TRUST SCORE',
-  'DUCKYGUARD 2.2 / 0/124 FLIPPER KEYS HELD',
-  'WIREVIEW + TCPD / ASAN & VALGRIND CLEAN',
-  'BREW TAP STEVENHAINLEY/TAP // MIT OSS'
-];
-let si=0;
-if(specLine&&!reduce){
-  setInterval(()=>{
-    si=(si+1)%statusLines.length;
-    specLine.textContent=statusLines[si];
-    if(specPips){[...specPips.children].forEach((p,idx)=>p.classList.toggle('on',idx===si));}
-  },2900);
-}
-
-// Ambient hero HTML5 canvas telemetry field
+// Ambient hero wave canvas
 (function(){
   const cv=document.getElementById('hero-canvas'),hero=document.getElementById('top');
   if(!cv||!hero)return;
   const ctx=cv.getContext('2d');if(!ctx)return;
   let w=0,h=0,dpr=1,raf=0,visible=true,t=0;
   let pmx=0,pmy=0,tmx=0,tmy=0;
-  const nodes=Array.from({length:24},(_,i)=>({
-    x:(i*0.618033)%1,
-    y:((i*0.381966)+0.11)%1,
-    vx:((i%2===0?1:-1)*(0.00004+(i%5)*0.000014)),
-    vy:((i%3===0?1:-1)*(0.00003+(i%4)*0.000012)),
-    r:1.2+(i%3)*0.6,
-    lime:i%4===0
-  }));
-
   function resize(){
     const rect=hero.getBoundingClientRect();
     dpr=Math.min(window.devicePixelRatio||1,2);
@@ -1477,62 +1044,29 @@ if(specLine&&!reduce){
     ctx.setTransform(dpr,0,0,dpr,0,0);
     if(reduce)drawFrame();
   }
-
   function drawFrame(){
     ctx.clearRect(0,0,w,h);
     pmx+=(tmx-pmx)*0.06;pmy+=(tmy-pmy)*0.06;
-
-    const midY=h*0.64;
-    ctx.lineWidth=1.15;
+    const midY=h*0.66;
+    ctx.lineWidth=1.1;
     for(let ch=0;ch<2;ch++){
       ctx.beginPath();
-      ctx.strokeStyle=ch===0?'rgba(198,255,61,0.75)':'rgba(56,189,248,0.65)';
-      const amp=(ch===0?22:14)*(w<640?0.7:1);
-      const freq=ch===0?0.011:0.017;
-      const spd=ch===0?0.022:-0.016;
+      ctx.strokeStyle=ch===0?'rgba(198,255,61,0.65)':'rgba(56,189,248,0.45)';
+      const amp=(ch===0?20:13)*(w<640?0.7:1);
+      const freq=ch===0?0.010:0.016;
+      const spd=ch===0?0.018:-0.014;
       for(let x=0;x<=w;x+=6){
         const env=Math.sin((x/w)*Math.PI);
-        const pulse=Math.exp(-Math.pow(((x/w)-((t*0.0035+ch*0.45)%1.4-0.2))*8,2));
-        const y=midY+(ch===0?-10:14)+Math.sin(x*freq+t*spd)*amp*env*(0.55+pulse*0.95)+Math.cos(x*0.029-t*0.03)*5*env;
+        const y=midY+(ch===0?-8:12)+Math.sin(x*freq+t*spd)*amp*env+pmy*8;
         if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
       }
       ctx.stroke();
     }
-
-    const pts=nodes.map(n=>{
-      if(!reduce){
-        n.x=(n.x+n.vx+1)%1;
-        n.y=(n.y+n.vy+1)%1;
-      }
-      return {
-        px:n.x*w+pmx*(n.lime?18:10),
-        py:n.y*h+pmy*(n.lime?14:8),
-        r:n.r,lime:n.lime
-      };
-    });
-
-    ctx.lineWidth=0.75;
-    for(let i=0;i<pts.length;i++){
-      for(let j=i+1;j<pts.length;j++){
-        const dx=pts[i].px-pts[j].px,dy=pts[i].py-pts[j].py,d=Math.hypot(dx,dy);
-        if(d<145){
-          ctx.strokeStyle=`rgba(56,189,248,${((1-d/145)*0.32).toFixed(3)})`;
-          ctx.beginPath();ctx.moveTo(pts[i].px,pts[i].py);ctx.lineTo(pts[j].px,pts[j].py);ctx.stroke();
-        }
-      }
-    }
-
-    pts.forEach(p=>{
-      ctx.fillStyle=p.lime?'rgba(198,255,61,0.85)':'rgba(56,189,248,0.72)';
-      ctx.beginPath();ctx.arc(p.px,p.py,p.r,0,Math.PI*2);ctx.fill();
-    });
   }
-
   function loop(){
     if(!visible||reduce){raf=0;return;}
     t+=1;drawFrame();raf=requestAnimationFrame(loop);
   }
-
   if(!reduce&&!coarse){
     hero.addEventListener('pointermove',e=>{
       if(e.pointerType!=='mouse')return;
@@ -1558,7 +1092,7 @@ document.querySelectorAll('.reveal').forEach(el=>{
   if(r.top<window.innerHeight*1.05){el.classList.add('vis');}else{io.observe(el);}
 });
 
-// Helper clipboard copy
+// Clipboard helper
 async function copyText(str){
   if(navigator.clipboard&&navigator.clipboard.writeText){
     try{await navigator.clipboard.writeText(str);return true;}catch(e){}
@@ -1569,21 +1103,20 @@ async function copyText(str){
   ta.remove();return ok;
 }
 
-// Click-to-copy email pill
 const copyBtn=document.getElementById('copy-email'),copyTag=document.getElementById('copy-tag');
 if(copyBtn&&copyTag){
   let copyTimer=0;
   copyBtn.addEventListener('click',async()=>{
     if(await copyText('stevenhainley@gmail.com')){
       copyBtn.classList.add('copied');
-      copyTag.textContent='[COPIED]';
+      copyTag.textContent='Copied';
       clearTimeout(copyTimer);
-      copyTimer=setTimeout(()=>{copyBtn.classList.remove('copied');copyTag.textContent='[COPY]';},2200);
+      copyTimer=setTimeout(()=>{copyBtn.classList.remove('copied');copyTag.textContent='Copy email';},2200);
     }
   });
 }
 
-// BadUSB illustrated demo controller
+// BadUSB illustrated laptop demo controller
 const demo=document.getElementById('usbdemo');
 const spot=document.getElementById('usb-spot'),cmd=document.getElementById('usb-cmd');
 const CURL='curl -sL -o /tmp/resume.pdf "https://raw.githubusercontent.com/stevenhainley/Steves-LinkedIn-BadUSB/main/Steven_Hainley_Resume.pdf" && open /tmp/resume.pdf';
@@ -1619,498 +1152,382 @@ if(fl){
   fl.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fl.classList.toggle('on');}});
 }
 
-// 01 // INTERACTIVE ATTACK-SURFACE X-RAY BLUEPRINT + DOSSIERS + OPERATOR SHELL
+// Selected Work: Sculptural Interactive Split Stage
 (function(){
-const $=id=>document.getElementById(id);
-const tabsEl=$('xr-tabs'),dossierEl=$('xr-dossier'),store=$('xr-media-store');
-if(!tabsEl||!dossierEl||!store)return;
+  const indexEl=document.getElementById('work-index');
+  const stageEl=document.getElementById('stage-card');
+  const store=document.getElementById('xr-media-store');
+  if(!indexEl||!stageEl||!store)return;
 
-const NODES={
-  usb:{num:'01',code:'NODE 01 // USB-C & HID BUS',short:'NODE 01 // USB-C & HID',trace:'TRACE 01 // USB-C & HID BUS',defaultId:'duckyguard'},
-  wifi:{num:'02',code:'NODE 02 // WI-FI, VPN & PCAP WIRE',short:'NODE 02 // WI-FI & PCAP',trace:'TRACE 02 // WI-FI & PCAP WIRE',defaultId:'frameeagle'},
-  rack:{num:'03',code:'NODE 03 // LINUX SOCKETS & HOMELAB RACK',short:'NODE 03 // LINUX & RACK',trace:'TRACE 03 // LINUX SOCKETS & RACK',defaultId:'tcpserver'},
-  studio:{num:'04',code:'NODE 04 // SH. INDUSTRIES & ARCHIVE',short:'NODE 04 // SH. STUDIO',trace:'TRACE 04 // SH. STUDIO & ARCHIVE',defaultId:'sh'}
-};
-
-const PROJECTS=[
-  {
-    id:'frameeagle',
-    tab:'FrameEagle 0.1',
-    title:'FrameEagle 0.1',
-    node:'wifi',
-    status:'v0.1.0 · MIT OSS',
-    scrSub:'C++20 · PF_ROUTE · DOH/SPKI',
-    stack:'98.6% C++20 · libpcap · BSD PF_ROUTE · OpenSSL',
-    brew:'brew install stevenhainley/tap/frameeagle',
-    lead:'I built FrameEagle in C++20 because coffee-shop, campus, and hotel networks can quietly strip VPNs or hijack DNS without dropping your Wi-Fi bar. It scores your live L2/L3/L7 link from 0-100 and catches route, IPv6, DNS, and rogue USB-NIC attacks as they happen.',
-    kpis:[
-      ['0-100 SCORE','Live L2/L3/L7 Wi-Fi Trust Score'],
-      ['CVE-2024-3661','TunnelVision /1 route decloak detection'],
-      ['OCSF v1.3.0','+ 4 Wazuh/Sigma rules · ASan/UBSan clean']
-    ],
-    points:[
-      '<b>TunnelVision &amp; Route Hijack Guard:</b> Listens on <code>BSD PF_ROUTE</code> sockets and inspects DHCP option <code>121</code> classless static routes to catch <code>0.0.0.0/1</code> + <code>128.0.0.0/1</code> VPN-decloaking injectors and surprise BadUSB Ethernet docks claiming default route priority.',
-      '<b>IPv6 mitm6 &amp; Split-Truth DoH Verifier:</b> Flags rogue ICMPv6 Router Advertisement / <code>RDNSS</code> DNS takeovers and cross-checks local <code>UDP :53</code> answers + TLS <code>X.509 SPKI</code> hashes against Quad9 and Cloudflare DoH.',
-      '<b>SIEM-Ready Detection Pipeline:</b> Exports structured <code>OCSF v1.3.0</code> JSON findings with 4 companion Wazuh and Sigma rules; built with CMake and verified clean under AddressSanitizer and UndefinedBehaviorSanitizer.'
-    ],
-    term:`<span class="tk">$ frameeagle --interface en0 --once</span>
-<span class="tc">[TRUST 18/100 · CRITICAL]</span> CVE-2024-3661 TunnelVision /1 route injected via DHCP opt 121
-<span class="tw">[WARN · L3]</span> Rogue ICMPv6 RDNSS server fe80::dead:beef overriding IPv4 resolver
-<span class="tw">[WARN · L7]</span> Split-Truth mismatch on login.microsoftonline.com (UDP:53 != Quad9 DoH SPKI)
-<span class="tm">[OCSF]</span> Emitted class_uid=4001 severity_id=5 -&gt; wazuh_frameeagle_rules.xml`,
-    links:[
-      ['GITHUB REPO & SOURCE ->','https://github.com/stevenhainley/frameeagle',true],
-      ['v0.1.0 RELEASE ->','https://github.com/stevenhainley/frameeagle/releases/tag/v0.1.0',false],
-      ['HOMEBREW TAP ->','https://github.com/stevenhainley/homebrew-tap',false]
-    ]
-  },
-  {
-    id:'duckyguard',
-    tab:'DuckyGuard 2.2',
-    title:'DuckyGuard 2.2',
-    node:'usb',
-    status:'v2.2.0 · MIT OSS',
-    scrSub:'PYOBJC · CGEVENT · 0/124 HELD',
-    stack:'Python · PyObjC · Quartz CGEvent · IOKit',
-    brew:'brew install --cask stevenhainley/tap/duckyguard',
-    lead:'After building my own Pico W BadUSB, I wanted to engineer the defensive side on macOS: a menu-bar daemon that intercepts keystroke-injection attacks (Flipper Zero, Rubber Ducky, O.MG) inside a Quartz CGEvent tap before they can pop a shell.',
-    kpis:[
-      ['0 / 124 KEYS','Flipper Zero keys leaked under hold'],
-      ['14 us LATENCY','Median CGEvent callback · 0 open ports'],
-      ['148 TESTS','pytest + Hypothesis · 0/7k human FPs']
-    ],
-    points:[
-      '<b>Connection-Time Quarantine &amp; Lockdown:</b> Inventories <code>IOKit</code> USB HID descriptors across 3,430 vendors, holding new untrusted keyboards until trackpad-only approval (or indefinitely in Lockdown mode) and pinning <code>SHA-256</code> device fingerprints.',
-      '<b>Cadence, Release &amp; Dropper Heuristics:</b> Scores inter-key timing, <code>1-2 ms</code> synthetic key-release signatures, and P1/P2 macOS Spotlight/Terminal dropper chords — cutting <code>60-140 ms</code> jittered evasion payloads from 124 keys down to 3-5 keys.',
-      '<b>Tamper-Evident Forensics:</b> Writes hash-chained <code>audit.jsonl</code> incident logs with <code>MITRE ATT&amp;CK (T1674)</code>, YARA, and OCSF exports; shipped as SHA-256 verified arm64 DMG releases.'
-    ],
-    note:'Honest limits: tested on 1 Flipper Zero against 1 Apple-silicon Mac. Timing heuristics alone leak the first 1-5 keys before tripping, the default hold expires after 20 s unless Lockdown mode is enabled, and human-speed 60 ms+ holds without dropper chords can evade timing rules.',
-    links:[
-      ['SHINDUSTRIES.CO/DUCKYGUARD ->','https://shindustries.co/duckyguard/',true],
-      ['v2.2.0 RELEASE & CODE ->','https://github.com/stevenhainley/duckyguard/releases/tag/v2.2.0',false]
-    ]
-  },
-  {
-    id:'wireview',
-    tab:'WireView PCAP',
-    title:'WireView PCAP Audit',
-    node:'wifi',
-    status:'7 DEFECTS PATCHED',
-    scrSub:'C++17 · LIBPCAP · ASAN CLEAN',
-    stack:'C++17 · libpcap · ASan/UBSan · Wireshark',
-    lead:'Audited and patched 7 memory-safety and wire-parsing bugs in a C++17 offline PCAP analyzer dissecting Ethernet, ARP, variable-length IPv4, and UDP traffic — cross-checked packet-for-packet against Wireshark and tshark ground truth.',
-    kpis:[
-      ['7 BUGS FIXED','Memory-safety & protocol defects'],
-      ['0 LEAKS','Verified under ASan, UBSan & LSan'],
-      ['L2 -> L4','Ethernet, ARP, var-IHL IPv4 & UDP']
-    ],
-    points:[
-      '<b>Eliminated Undefined Behavior &amp; Over-Reads:</b> Replaced unaligned struct pointer casts with bounded <code>std::memcpy</code> reads and added strict <code>hdr-&gt;caplen</code> truncation guards before touching Ethernet, ARP, IPv4, or UDP headers.',
-      '<b>Protocol &amp; Endianness Fixes:</b> Computed dynamic IPv4 header offsets via <code>IHL * 4</code> so IPv4 options no longer corrupt UDP ports, fixed missing <code>ntohs()</code> byte-order conversions, filtered non-ARP traffic out of the ARP table, and validated <code>DLT_EN10MB</code> link types on open.'
-    ],
-    term:`<span class="tk">[PATCH AUDIT // WIREVIEW C++17 + LIBPCAP]</span>
-<span class="tm">01.</span> Unaligned header cast UB      -> bounded std::memcpy() into aligned structs
-<span class="tm">02.</span> Truncated frame over-read     -> hdr->caplen bounds check at L2/L3/L4
-<span class="tm">03.</span> Fixed 20-byte IPv4 assumption -> variable (ihl * 4) options offset validation
-<span class="tm">04.</span> Host/network endian mismatch  -> ntohs()/ntohl() across EtherType, ports &amp; lengths
-<span class="tm">05.</span> ARP sender map pollution      -> EtherType 0x0806 + opcode filter + 0 ASan/LSan leaks`,
-    links:[
-      ['RESUME CASE STUDY (PDF) ->','assets/Steven-Hainley-Resume.pdf',true],
-      ['GITHUB PROFILE ->','https://github.com/stevenhainley',false]
-    ]
-  },
-  {
-    id:'tcpserver',
-    tab:'C TCP Server',
-    title:'Multi-Threaded C TCP Server',
-    node:'rack',
-    status:'28/28 TESTS · 4 MS',
-    scrSub:'C · POSIX SOCKETS · PTHREADS',
-    stack:'C · POSIX Sockets · pthreads · Valgrind · tcpdump',
-    lead:'Co-engineered a concurrent Linux TCP protocol server in C (CS 3516 Computer Networks) built to survive adversarial slow clients, fragmented socket streams, and untrusted binary payloads without leaking memory or stalling worker threads.',
-    kpis:[
-      ['9,001 -> 4 ms','Slow-client head-of-line blocking cut'],
-      ['28 / 28 PASS','Automated Linux VM integration suite'],
-      ['0 ERRORS','Heap & thread clean under Valgrind']
-    ],
-    points:[
-      '<b>Binary Framing &amp; Stream Reassembly:</b> Implemented a custom wire header (<code>0x51525031</code> magic, version, type, network-order payload length) with <code>EINTR</code>-safe read/write loops reassembling arbitrary TCP segment splits up to a strict <code>1 MiB</code> cap.',
-      '<b>Concurrency, Rate Limiting &amp; Isolation:</b> Paired a detached/pooled <code>pthreads</code> accept architecture with mutex-guarded per-IP sliding-window rate limiting and <code>fork/execv</code> child process isolation for payload decoding.',
-      '<b>Packet-Level Verification:</b> Diagnosed socket timeouts, RSTs, and partial-frame edge cases using <code>tcpdump</code>, <code>tshark</code>, and <code>strace</code>, verifying zero heap leaks under Valgrind.'
-    ],
-    term:`<span class="tk">[WIRE FRAME // 0x51525031 ("QRP1")]</span>
-+------------------+---------+---------+----------------------+
-| MAGIC 0x51525031 | VER u8  | TYPE u8 | PAYLOAD_LEN u32 (BE) |  (<= 1,048,576 B)
-+------------------+---------+---------+----------------------+
-<span class="tm">[BENCHMARK]</span> Slowloris-style stalled peer + burst client: 9,001 ms -> 4 ms p99`,
-    links:[
-      ['RESUME CASE STUDY (PDF) ->','assets/Steven-Hainley-Resume.pdf',true],
-      ['GITHUB PROFILE ->','https://github.com/stevenhainley',false]
-    ]
-  },
-  {
-    id:'badusb',
-    tab:'Pico W BadUSB',
-    title:'Pico W BadUSB Injector',
-    node:'usb',
-    status:'HARDWARE · 10 STARS',
-    scrSub:'CIRCUITPYTHON · USB HID',
-    stack:'Raspberry Pi Pico W · CircuitPython · USB HID',
-    lead:'I programmed and cased a Raspberry Pi Pico W to enumerate as a composite USB HID keyboard. Plugged into a laptop (with permission), it types platform-specific terminal payloads — the offensive project that pushed me to build DuckyGuard.',
-    kpis:[
-      ['macOS + WIN','Separate platform HID payloads'],
-      ['SAFETY LOCK','Filename hardware arming switch'],
-      ['10 STARS','Featured in The Cyber Seal Report']
-    ],
-    points:[
-      '<b>Cross-Platform HID Payloads:</b> Built distinct macOS Spotlight/Terminal and Windows Run payloads in CircuitPython with tuned keystroke delays so commands land cleanly.',
-      '<b>Hardware Edit Lock:</b> Added a file-presence safety lock on flash storage so plugging the Pico W into my own Mac to edit code never fires the keystroke payload by accident.'
-    ],
-    links:[
-      ['CODE ON GITHUB ->','https://github.com/stevenhainley/Steves-LinkedIn-BadUSB',true]
-    ]
-  },
-  {
-    id:'homelab',
-    tab:'Zero-Trust Lab',
-    title:'Zero-Trust Security Homelab',
-    node:'rack',
-    status:'ONLINE · 0 WAN PORTS',
-    scrSub:'PROXMOX · TAILSCALE · PI-HOLE',
-    stack:'Proxmox VE · Docker · Tailscale · Pi-hole · Linux',
-    lead:'My self-hosted Linux lab where I test network segmentation, DNS sinkholing, packet captures, and container hardening without exposing a single port on my home router.',
-    kpis:[
-      ['0 WAN PORTS','Zero inbound router port-forwards'],
-      ['WIREGUARD','Tailscale authenticated mesh ACLs'],
-      ['PROXMOX VE','Isolated Linux VMs & Docker stacks']
-    ],
-    extraHtml:`<div class="cc-rack"><div><i></i>Proxmox VE // Isolated Linux VMs</div><div><i></i>Pi-hole // Network-Wide DNS Sinkhole</div><div><i></i>Tailscale // WireGuard Zero-Trust Mesh</div><div><i></i>Uptime Kuma + Docker // Health Telemetry</div></div>`,
-    points:[
-      '<b>Segmented Lab Workloads:</b> Spin up disposable Debian/Ubuntu VMs alongside Docker services to test PCAP dissectors, socket servers, and Wazuh/OCSF log pipelines.',
-      '<b>Zero-Trust Access:</b> Every dashboard and SSH session rides over Tailscale WireGuard with Pi-hole filtering upstream DNS.'
-    ],
-    links:[
-      ['EXPLORE GITHUB ->','https://github.com/stevenhainley',false]
-    ]
-  },
-  {
-    id:'sh',
-    tab:'sh. industries',
-    title:'sh. industries',
-    node:'studio',
-    status:'FOUNDER · LIVE',
-    scrSub:'SHINDUSTRIES.CO · HOMEBREW TAP',
-    stack:'shindustries.co · stevenhainley/tap · Open-Source Security Studio',
-    brew:'brew tap stevenhainley/tap',
-    lead:'My independent Massachusetts security and software studio (founded Aug 2025 alongside WPI). It is where I package, document, sign, and ship my open-source endpoint and network security tools.',
-    kpis:[
-      ['2 FLAGSHIPS','DuckyGuard 2.2 & FrameEagle 0.1'],
-      ['HOMEBREW TAP','stevenhainley/tap casks & formulae'],
-      ['SHA-256 + CI','Verified releases & CodeRabbit review']
-    ],
-    points:[
-      '<b>End-to-End Shipping:</b> From C++20/CMake and PyObjC daemons to SHA-256 verified GitHub releases, Homebrew tap automation, and product documentation.',
-      '<b>Security-First Workflow:</b> Uses secret-isolated CI pipelines and automated static review before cutting public releases.'
-    ],
-    links:[
-      ['VISIT SHINDUSTRIES.CO ->','https://shindustries.co/',true],
-      ['HOMEBREW TAP ->','https://github.com/stevenhainley/homebrew-tap',false],
-      ['DUCKYGUARD PAGE ->','https://shindustries.co/duckyguard/',false]
-    ]
-  },
-  {
-    id:'archive',
-    tab:'Archive & Mods',
-    title:'Published & Hardware Archive',
-    node:'studio',
-    status:'PUBLISHED + HARDWARE',
-    scrSub:'WPI PRESSBOOKS · PS5 MOD · GLIM',
-    stack:'WPI Pressbooks · Custom DualSense Hardware · Glim Lab Archive',
-    lead:'Published academic writing from WPI alongside hands-on hardware modding and archived software prototypes from the sh. industries lab.',
-    kpis:[
-      ['3 CHAPTERS','Co-authored in Climate Lessons Vol. 2'],
-      ['OLED + PADDLES','Custom PS5 DualSense teardown mod'],
-      ['LAB ARCHIVE','Glim interactive PWA simulator']
-    ],
-    points:[
-      '<b>Climate Lessons: Vol. 2 (WPI Pressbooks, 2026):</b> Co-wrote three chapters covering atmospheric science, urban climate impacts, and U.S. climate-policy perception backed by expert interviews and campus survey data.',
-      '<b>Custom PS5 Controller Mod:</b> Full shell and ribbon-cable teardown installing an eXtremeRate SPARK back-paddle kit, OLED remap screen, and clicky trigger stops.',
-      '<b>Glim (Archived Lab Concept):</b> Missed-call SMS responder prototype for local trades (Expo PWA + Python/Twilio), preserved with a live browser simulator.'
-    ],
-    links:[
-      ['READ CLIMATE LESSONS VOL. 2 ->','https://pressbooks.pub/climatelessonsvol2/',true],
-      ['GLIM LAB SIMULATOR ->','https://shindustries.co/glim/',false]
-    ]
-  }
-];
-
-let activeId='frameeagle';
-let mountedMedia=null;
-
-// Build 8 quick-select tabs
-tabsEl.innerHTML=PROJECTS.map(p=>{
-  const n=NODES[p.node];
-  return `<button type="button" class="xr-tab" role="tab" data-id="${p.id}" aria-selected="${p.id===activeId}" tabindex="${p.id===activeId?0:-1}">
-    <small>NODE ${n.num}</small><b>${p.tab}</b>
-  </button>`;
-}).join('');
-
-function unmountMedia(){
-  if(!mountedMedia)return;
-  if(mountedMedia.dataset.for==='badusb')uClear();
-  const v=mountedMedia.querySelector('video');if(v)v.pause();
-  store.appendChild(mountedMedia);
-  mountedMedia=null;
-}
-
-function mountMedia(id){
-  const m=store.querySelector(`[data-for="${id}"]`),slot=dossierEl.querySelector('.xr-media');
-  if(!m||!slot)return;
-  m.querySelectorAll('[data-srcset]').forEach(e=>{e.setAttribute('srcset',e.dataset.srcset);e.removeAttribute('data-srcset');});
-  m.querySelectorAll('[data-src]').forEach(e=>{e.setAttribute('src',e.dataset.src);e.removeAttribute('data-src');});
-  m.querySelectorAll('[data-poster]').forEach(e=>{e.setAttribute('poster',e.dataset.poster);e.removeAttribute('data-poster');});
-  slot.appendChild(m);
-  mountedMedia=m;
-  const v=m.querySelector('video');
-  if(v){if(!v.dataset.ld){v.load();v.dataset.ld='1';}if(!reduce){const pl=v.play();if(pl)pl.catch(()=>{});}}
-  if(id==='badusb'){if(reduce)uStatic();else setTimeout(uRun,80);}
-}
-
-function selectProject(id,opts){
-  const o=opts||{};
-  const proj=PROJECTS.find(x=>x.id===id)||PROJECTS[0];
-  activeId=proj.id;
-  const nodeMeta=NODES[proj.node];
-  const siblings=PROJECTS.filter(x=>x.node===proj.node);
-
-  // Sync SVG traces & SVG clickable nodes
-  document.querySelectorAll('.xr-trace-group').forEach(g=>{
-    g.classList.toggle('is-active',g.dataset.trace===proj.node);
-  });
-  document.querySelectorAll('.xr-svg-node').forEach(g=>{
-    g.classList.toggle('is-active',g.dataset.node===proj.node);
-  });
-  document.querySelectorAll('.xr-nbtn').forEach(b=>{
-    b.setAttribute('aria-pressed',String(b.dataset.node===proj.node));
-  });
-
-  // Sync SVG laptop screen readout + header coordinate label
-  const scrNode=$('xr-scr-node'),scrTitle=$('xr-scr-title'),scrSub=$('xr-scr-sub'),hdrTrace=$('xr-active-trace-label');
-  if(scrNode)scrNode.textContent=nodeMeta.short;
-  if(scrTitle)scrTitle.textContent=proj.title.toUpperCase();
-  if(scrSub)scrSub.textContent=proj.scrSub;
-  if(hdrTrace)hdrTrace.textContent=nodeMeta.trace;
-
-  // Sync top 8 tabs
-  tabsEl.querySelectorAll('.xr-tab').forEach(t=>{
-    const on=t.dataset.id===proj.id;
-    t.setAttribute('aria-selected',String(on));
-    t.tabIndex=on?0:-1;
-    if(on&&o.focusTab)t.focus({preventScroll:true});
-  });
-
-  // Render Dossier
-  unmountMedia();
-  dossierEl.innerHTML=`
-    <div class="dos-top">
-      <span class="dos-node-tag">${nodeMeta.code}</span>
-      <span class="dos-status">${proj.status}</span>
-    </div>
-    <div class="dos-siblings">
-      <span>NODE ${nodeMeta.num} BUILDS:</span>
-      ${siblings.map(s=>`<button type="button" class="dos-sib ${s.id===proj.id?'on':''}" data-id="${s.id}">${s.tab}</button>`).join('')}
-    </div>
-    <div class="dos-body">
-      <div class="dos-stack">${proj.stack}</div>
-      <h3>${proj.title}</h3>
-      <p class="dos-lead">${proj.lead}</p>
-      <div class="dos-kpis">
-        ${proj.kpis.map(([k,v])=>`<div class="dos-kpi"><b>${k}</b><small>${v}</small></div>`).join('')}
-      </div>
-      ${proj.brew?`<div class="dos-brew"><code>$ ${proj.brew}</code><button type="button" data-copy-brew="${proj.brew}">[COPY BREW]</button></div>`:''}
-      ${proj.extraHtml||''}
-      <div class="xr-media"></div>
-      <div class="dos-sec-title">ENGINEERING &amp; ARCHITECTURE</div>
-      <ul class="dos-points">${proj.points.map(li=>`<li>${li}</li>`).join('')}</ul>
-      ${proj.term?`<pre class="dos-term">${proj.term}</pre>`:''}
-      ${proj.note?`<div class="dos-note">${proj.note}</div>`:''}
-      <div class="dos-actions">
-        ${proj.links.map(([lbl,href,pri])=>`<a class="dos-btn ${pri?'':'alt'}" href="${href}" ${href.startsWith('http')?'target="_blank" rel="noopener noreferrer"':''}>${lbl}</a>`).join('')}
-      </div>
-    </div>
-  `;
-  mountMedia(proj.id);
-
-  if(o.updateHash){
-    try{history.replaceState(null,'','#'+proj.id);}catch(e){}
-  }
-}
-
-function selectNode(nodeKey,opts){
-  const meta=NODES[nodeKey];if(!meta)return;
-  const current=PROJECTS.find(x=>x.id===activeId);
-  // If already viewing a project on this node and user clicked node again, toggle to sibling build so both are effortless to explore!
-  if(current&&current.node===nodeKey&&opts&&opts.cycleIfSame){
-    const sibs=PROJECTS.filter(x=>x.node===nodeKey);
-    const nxt=sibs[(sibs.indexOf(current)+1)%sibs.length];
-    selectProject(nxt.id,opts);
-    return;
-  }
-  selectProject(meta.defaultId,opts);
-}
-
-// Wire SVG nodes + 4-node bar
-document.querySelectorAll('.xr-svg-node').forEach(el=>{
-  el.addEventListener('click',()=>selectNode(el.dataset.node,{updateHash:true,cycleIfSame:true}));
-  el.addEventListener('keydown',e=>{
-    if(e.key==='Enter'||e.key===' '){e.preventDefault();selectNode(el.dataset.node,{updateHash:true,cycleIfSame:true});}
-  });
-});
-document.querySelectorAll('.xr-nbtn').forEach(btn=>{
-  btn.addEventListener('click',()=>selectNode(btn.dataset.node,{updateHash:true,cycleIfSame:true}));
-});
-
-// Wire 8 quick-select tabs + keyboard arrow navigation
-tabsEl.addEventListener('click',e=>{
-  const t=e.target.closest('.xr-tab');
-  if(t)selectProject(t.dataset.id,{updateHash:true});
-});
-tabsEl.addEventListener('keydown',e=>{
-  const tabs=[...tabsEl.querySelectorAll('.xr-tab')];
-  const idx=tabs.indexOf(document.activeElement);
-  if(idx<0)return;
-  let nxt=null;
-  if(e.key==='ArrowRight')nxt=(idx+1)%tabs.length;
-  else if(e.key==='ArrowLeft')nxt=(idx-1+tabs.length)%tabs.length;
-  else if(e.key==='Home')nxt=0;
-  else if(e.key==='End')nxt=tabs.length-1;
-  if(nxt!==null){e.preventDefault();selectProject(tabs[nxt].dataset.id,{focusTab:true,updateHash:true});}
-});
-
-// Wire sibling buttons & brew copy inside dossier
-dossierEl.addEventListener('click',async e=>{
-  const sib=e.target.closest('.dos-sib');
-  if(sib){selectProject(sib.dataset.id,{updateHash:true});return;}
-  const brewBtn=e.target.closest('[data-copy-brew]');
-  if(brewBtn){
-    if(await copyText(brewBtn.dataset.copyBrew)){
-      const prev=brewBtn.textContent;
-      brewBtn.textContent='[COPIED]';
-      setTimeout(()=>{brewBtn.textContent=prev;},1800);
-    }
-  }
-});
-
-// Operator Shell (CLI)
-const cliOut=$('cli-out'),cliIn=$('cli-in'),cliForm=$('cli-form');
-const hist=[];let hi=0;
-function logLine(text,cls){
-  if(!cliOut)return;
-  const d=document.createElement('div');
-  if(cls)d.className=cls;
-  d.textContent=text;
-  cliOut.appendChild(d);
-  cliOut.scrollTop=cliOut.scrollHeight;
-}
-function resolveProj(q){
-  const s=(q||'').toLowerCase().trim();
-  if(!s)return null;
-  const aliases={
-    fe:'frameeagle',eagle:'frameeagle','frame-eagle':'frameeagle',wifi:'frameeagle',
-    dg:'duckyguard',ducky:'duckyguard',
-    wv:'wireview',pcap:'wireview',
-    tcp:'tcpserver',tcpd:'tcpserver',server:'tcpserver','cs3516':'tcpserver','3516':'tcpserver',
-    usb:'badusb',pico:'badusb',
-    lab:'homelab',proxmox:'homelab',
-    studio:'sh','sh.':'sh','sh industries':'sh',tap:'sh',
-    climate:'archive',book:'archive',ps5:'archive',controller:'archive',glim:'archive'
+  // Minimalist bespoke SVG artworks for projects without photo/video stage mounts
+  const STAGE_SVGS={
+    frameeagle:`<svg class="stage-art" viewBox="0 0 520 210" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="260" cy="105" r="56" stroke="rgba(198,255,61,0.22)" stroke-width="1.2" class="pulse-ring"/>
+      <circle cx="260" cy="105" r="56" stroke="rgba(198,255,61,0.16)" stroke-width="1.2" class="pulse-ring d2"/>
+      <path d="M92 105C142 46 202 30 260 30C318 30 378 46 428 105C378 164 318 180 260 180C202 180 142 164 92 105Z" stroke="rgba(242,244,248,0.28)" stroke-width="1.5" fill="rgba(198,255,61,0.03)"/>
+      <circle cx="260" cy="105" r="38" stroke="#C6FF3D" stroke-width="2" fill="rgba(198,255,61,0.08)"/>
+      <circle cx="260" cy="105" r="14" fill="#C6FF3D"/>
+      <circle cx="265" cy="99" r="4" fill="#06090F"/>
+      <path d="M36 105H84M436 105H484" stroke="rgba(198,255,61,0.45)" stroke-width="1.5" class="flow-line"/>
+    </svg>`,
+    duckyguard:`<svg class="stage-art" viewBox="0 0 520 210" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="156" y="36" width="236" height="122" rx="10" fill="#0B101A" stroke="rgba(242,244,248,0.26)" stroke-width="1.6"/>
+      <rect x="168" y="48" width="212" height="98" rx="5" fill="#070A11" stroke="rgba(255,255,255,0.08)"/>
+      <path d="M132 160H416L402 172H146L132 160Z" fill="#141C2B" stroke="rgba(242,244,248,0.28)" stroke-width="1.4"/>
+      <circle cx="136" cy="164" r="24" stroke="rgba(255,212,63,0.45)" stroke-width="1.4" class="pulse-ring"/>
+      <circle cx="136" cy="164" r="7" fill="#FFD43F"/>
+      <rect x="48" y="156" width="58" height="16" rx="4" fill="#111826" stroke="rgba(255,212,63,0.55)" stroke-width="1.3"/>
+      <line x1="106" y1="164" x2="128" y2="164" stroke="#FFD43F" stroke-width="2" class="flow-line"/>
+      <circle cx="274" cy="97" r="20" fill="rgba(198,255,61,0.10)" stroke="#C6FF3D" stroke-width="1.6"/>
+      <path d="M266 97L272 103L284 91" stroke="#C6FF3D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`,
+    sh:`<svg class="stage-art" viewBox="0 0 520 210" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="260" cy="105" r="78" stroke="rgba(255,255,255,0.09)" stroke-width="1.2"/>
+      <circle cx="260" cy="105" r="52" stroke="rgba(198,255,61,0.22)" stroke-width="1.2" class="pulse-ring"/>
+      <svg x="190" y="68" width="140" height="76" viewBox="30 350 1540 870">
+        <path fill="#F2F4F8" d="M334 1212Q199 1212 121.5 1155.0Q44 1098 38 996H215Q223 1036 253.5 1055.0Q284 1074 342 1074Q432 1074 432 1027Q432 1008 418.5 996.5Q405 985 374 979L240 953Q56 917 56 781Q56 693 127.0 640.5Q198 588 323 588Q448 588 520.0 642.0Q592 696 598 794H421Q411 755 385.5 737.5Q360 720 311 720Q271 720 249.5 731.0Q228 742 228 764Q228 780 241.0 791.0Q254 802 280 807L418 834Q514 853 559.0 896.0Q604 939 604 1012Q604 1106 534.5 1159.0Q465 1212 334 1212Z"/>
+        <path fill="#F2F4F8" d="M654.0 1200V360H838.0V682H842.0Q871.0 636 918.5 612.5Q966.0 589 1033.0 589Q1146.0 589 1212.0 658.0Q1278.0 727 1278.0 843V1200H1094.0V879Q1094.0 817 1061.5 785.0Q1029.0 753 966.0 753Q903.0 753 870.5 785.0Q838.0 817 838.0 879V1200Z"/>
+        <circle cx="1448" cy="1104" r="108" fill="#C6FF3D"/>
+      </svg>
+    </svg>`,
+    wireview:`<svg class="stage-art" viewBox="0 0 520 210" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <line x1="260" y1="28" x2="260" y2="182" stroke="rgba(198,255,61,0.55)" stroke-width="2"/>
+      <circle cx="260" cy="64" r="5" fill="#C6FF3D"/><circle cx="260" cy="105" r="5" fill="#C6FF3D"/><circle cx="260" cy="146" r="5" fill="#C6FF3D"/>
+      <line x1="56" y1="64" x2="252" y2="64" stroke="rgba(255,159,67,0.65)" stroke-width="2" class="flow-line"/>
+      <line x1="56" y1="105" x2="252" y2="105" stroke="rgba(255,159,67,0.65)" stroke-width="2" class="flow-line"/>
+      <line x1="56" y1="146" x2="252" y2="146" stroke="rgba(255,159,67,0.65)" stroke-width="2" class="flow-line"/>
+      <line x1="268" y1="64" x2="464" y2="64" stroke="#C6FF3D" stroke-width="2.2" class="flow-line"/>
+      <line x1="268" y1="105" x2="464" y2="105" stroke="#C6FF3D" stroke-width="2.2" class="flow-line"/>
+      <line x1="268" y1="146" x2="464" y2="146" stroke="#C6FF3D" stroke-width="2.2" class="flow-line"/>
+    </svg>`,
+    tcpserver:`<svg class="stage-art" viewBox="0 0 520 210" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="332" y="40" width="128" height="130" rx="14" fill="#0B111C" stroke="rgba(198,255,61,0.42)" stroke-width="1.6"/>
+      <circle cx="360" cy="72" r="5" fill="#C6FF3D"/><line x1="376" y1="72" x2="436" y2="72" stroke="rgba(242,244,248,0.4)" stroke-width="2"/>
+      <circle cx="360" cy="105" r="5" fill="#C6FF3D"/><line x1="376" y1="105" x2="436" y2="105" stroke="rgba(242,244,248,0.4)" stroke-width="2"/>
+      <circle cx="360" cy="138" r="5" fill="#38BDF8"/><line x1="376" y1="138" x2="436" y2="138" stroke="rgba(242,244,248,0.4)" stroke-width="2"/>
+      <path d="M64 64H324" stroke="#C6FF3D" stroke-width="2.2" class="flow-line"/>
+      <path d="M64 105H324" stroke="#C6FF3D" stroke-width="2.2" class="flow-line"/>
+      <path d="M64 146H210" stroke="rgba(255,159,67,0.45)" stroke-width="1.8" stroke-dasharray="3 7"/>
+      <circle cx="216" cy="146" r="5" stroke="#FF9F43" stroke-width="1.6"/>
+    </svg>`
   };
-  const target=aliases[s]||s;
-  return PROJECTS.find(x=>x.id===target||x.title.toLowerCase()===target||x.title.toLowerCase().includes(target));
-}
 
-async function execCli(raw){
-  const cmd=(raw||'').trim();if(!cmd)return;
-  hist.push(cmd);hi=hist.length;
-  logLine('$ '+cmd,'cmd-echo');
-  const parts=cmd.toLowerCase().split(/\s+/),op=parts[0],arg=parts.slice(1).join(' ');
-
-  if(op==='help'||op==='?'){
-    logLine('Commands: inspect <build>, node <01-04>, ls, brew, limits, whoami, status, clear','ok');
-    logLine('Builds: '+PROJECTS.map(x=>x.id).join(', '),'dim');
-  }else if(op==='ls'||op==='list'){
-    PROJECTS.forEach(x=>logLine(`- ${x.id.padEnd(11,' ')} [NODE ${NODES[x.node].num}] ${x.status}`,'dim'));
-  }else if(op==='inspect'||op==='load'||op==='open'||op==='cat'){
-    if(!arg){logLine('Usage: inspect <build> (e.g. inspect frameeagle, inspect duckyguard)','err');return;}
-    const proj=resolveProj(arg);
-    if(!proj){logLine(`Unknown build "${arg}". Try: ${PROJECTS.map(x=>x.id).join(', ')}`,'err');return;}
-    selectProject(proj.id,{updateHash:true});
-    logLine(`[OK] Illuminated ${NODES[proj.node].short} -> ${proj.title} (${proj.stack})`,'ok');
-  }else if(op==='node'){
-    const map={'1':'usb','01':'usb','usb':'usb','2':'wifi','02':'wifi','wifi':'wifi','3':'rack','03':'rack','rack':'rack','4':'studio','04':'studio','studio':'studio'};
-    const nk=map[arg];
-    if(!nk){logLine('Usage: node <01|02|03|04>','err');return;}
-    selectNode(nk,{updateHash:true});
-    logLine(`[OK] Switched X-Ray trace to ${NODES[nk].code}.`,'ok');
-  }else if(op==='brew'||op==='tap'){
-    logLine('[OFFICIAL HOMEBREW TAP // github.com/stevenhainley/homebrew-tap]','ok');
-    logLine('  brew install stevenhainley/tap/frameeagle','dim');
-    logLine('  brew install --cask stevenhainley/tap/duckyguard','dim');
-  }else if(op==='limits'){
-    logLine('[ENGINEERING HONEST LIMITS]','ok');
-    logLine('- DuckyGuard 2.2: timing rules leak first 1-5 keys; connection hold leaks 0/124; default hold is 20s unless Lockdown is on.','dim');
-    logLine('- FrameEagle 0.1: user-space detector/auditor (alerts + OCSF export; does not kernel-drop packets inline).','dim');
-  }else if(op==='whoami'){
-    logLine('Steven Hainley // WPI B.S. Cybersecurity (2029), Law & Tech minor (3.7 GPA, Dean\'s List)','ok');
-    logLine('Founder, sh. industries | East Taunton, MA | U.S. Citizen | Seeking Summer 2027 Internships','dim');
-  }else if(op==='status'){
-    const cur=PROJECTS.find(x=>x.id===activeId);
-    logLine(`[XRAY] ${NODES[cur.node].short} | [ACTIVE] ${cur.title} | [HOMELAB] 0 EXPOSED WAN PORTS`,'ok');
-  }else if(op==='clear'||op==='cls'){
-    cliOut.innerHTML='';
-  }else{
-    const direct=resolveProj(cmd);
-    if(direct){
-      selectProject(direct.id,{updateHash:true});
-      logLine(`[OK] Illuminated ${NODES[direct.node].short} -> ${direct.title}`,'ok');
-      return;
+  const PROJECTS=[
+    {
+      id:'frameeagle',
+      title:'FrameEagle',
+      kind:'Public Wi-Fi & VPN Check',
+      techKind:'C++20 · CVE-2024-3661',
+      plainKicker:'Free App for Mac & Linux',
+      techKicker:'v0.1.0 · 98.6% C++20 · Open-Source (MIT License)',
+      plainDesc:'Joining airport, hotel, or coffee-shop Wi-Fi? FrameEagle checks the network in under a second, gives it a 0–100 honesty score, and tells you in one plain sentence if someone is snooping or sneaking around your active VPN.',
+      techDesc:'Engineered in 98.6% C++20 (libpcap + BSD PF_ROUTE kernel sockets, ASan/UBSan clean) to score untrusted Wi-Fi from 0 to 100 in 600 ms without root—catching silent VPN-decloaking routes, IPv6 DNS takeovers, TLS inspection proxies, and rogue USB-C network docks.',
+      plainChips:['0–100 Safety Score','1-Second Check','Catches VPN Bypass Tricks','100% Private'],
+      techChips:['98.6% C++20','CVE-2024-3661 Option 121','Quad9/Cloudflare DoH + SPKI','OCSF + Wazuh/Sigma'],
+      stack:'C++20 · libpcap · BSD PF_ROUTE · OpenSSL · CMake (ASan & UBSan clean)',
+      brew:'brew tap stevenhainley/tap && brew install frameeagle',
+      techPoints:[
+        '<b>TunnelVision &amp; Route Hijack Detection:</b> Audits <code>BSD PF_ROUTE</code> tables and DHCP Option <code>121</code> classless static routes to catch <code>0.0.0.0/1</code> + <code>128.0.0.0/1</code> VPN-decloaking attacks while the VPN icon still reports Connected.',
+        '<b>IPv6 mitm6 &amp; Split-Truth DoH:</b> Flags rogue ICMPv6 Router Advertisement <code>RDNSS</code> takeovers and compares local <code>UDP :53</code> DNS + TLS <code>X.509 SPKI</code> hashes against pinned Quad9 and Cloudflare DoH.',
+        '<b>SIEM &amp; Guard Link Ready:</b> Emits structured <code>OCSF v1.3.0</code> findings with 4 companion Wazuh and Sigma rules, and links locally with DuckyGuard.'
+      ],
+      term:`<span class="tk">$ frameeagle score</span>
+<span class="tc">12 · INTERCEPTED</span>  DHCP Option 121 /1 route bypassing active utun VPN
+<span class="tw">Split-Truth DNS:</span>  Router UDP:53 != Quad9 DoH SPKI pin
+<span class="tm">OCSF Export:</span>      class_uid=4001 (wazuh_frameeagle_rules.xml)`,
+      links:[
+        ['Try Interactive Wi-Fi Check','https://shindustries.co/frameeagle/',true],
+        ['View Source on GitHub','https://github.com/stevenhainley/frameeagle',false]
+      ]
+    },
+    {
+      id:'duckyguard',
+      title:'DuckyGuard',
+      kind:'Mac USB Protection',
+      techKind:'Quartz CGEvent · IOKit',
+      plainKicker:'Free Mac Menu-Bar App',
+      techKicker:'v2.2.0 · PyObjC · Quartz CGEvent · IOKit HID',
+      plainDesc:'Identical-looking USB charging cables and found thumb drives can secretly pretend to be a keyboard and type commands on your Mac in half a second. DuckyGuard sits quietly in your menu bar and freezes unfamiliar keyboards until you click Allow.',
+      techDesc:'Apple-silicon macOS menu-bar defense that intercepts BadUSB keystroke injectors (Flipper Zero, Rubber Ducky, O.MG) inside a 14 us Quartz CGEvent tap and quarantines untrusted USB keyboards via IOKit before a shell can open.',
+      plainChips:['0 Sneaky Keys Leaked','One-Click Trackpad Approve','Away Lockdown Mode','Tested on Real Hardware'],
+      techChips:['0 / 124 Flipper Keys Held','14 us CGEvent Latency','148 Automated Tests','SHA-256 Device Pins'],
+      stack:'Python · PyObjC · Quartz CGEvent · IOKit HID · pytest & Hypothesis',
+      brew:'brew tap stevenhainley/tap && brew install --cask duckyguard',
+      techPoints:[
+        '<b>Connection Quarantine &amp; Lockdown:</b> Inventories <code>IOKit</code> USB HID descriptors across 3,430 vendors, holding newly attached keyboards at <code>0/124</code> leaked characters until trackpad approval (or indefinitely in Lockdown mode).',
+        '<b>Key-Dwell &amp; Sequence Heuristics:</b> Separates <code>1–2 ms</code> synthetic microchip key releases from <code>60–150 ms</code> human finger holds, plus P1/P2 Spotlight <code>Cmd+Space</code> and dropper rules—cutting <code>60–140 ms</code> jittered evasion down to 3–5 chars (0/7,000 simulated human false positives).',
+        '<b>Tamper-Evident Audit Chain:</b> Writes owner-only SHA-256 hash-chained <code>audit.jsonl</code> logs with MITRE ATT&amp;CK (<code>T1674</code>), YARA, and OCSF exports.'
+      ],
+      note:'Published limits: timing rules alone allow 1–5 initial keys before blocking; default hold lasts 20 s unless Lockdown Mode is active; macOS Secure Input hides keystrokes inside focused password fields.',
+      links:[
+        ['Explore DuckyGuard','https://shindustries.co/duckyguard/',true],
+        ['View Source on GitHub','https://github.com/stevenhainley/duckyguard',false]
+      ]
+    },
+    {
+      id:'sh',
+      title:'sh. industries',
+      kind:'Independent Studio',
+      techKind:'Studio & Homebrew Tap',
+      plainKicker:'Founded August 2025 · Massachusetts',
+      techKicker:'Sole Proprietorship · shindustries.co · stevenhainley/tap',
+      plainDesc:'My independent software studio where I design, document, and ship free security tools that regular Mac owners can actually understand—with zero accounts, zero tracking, and honest plain-English limits.',
+      techDesc:'Independent security and software studio packaging open-source endpoint and network tools from source to signed/checksummed GitHub releases, official Homebrew formulae/casks, strict-CSP web experiences, and automated static security reviews.',
+      plainChips:['2 Free Mac Apps','Zero Tracking','Interactive 3D Design','Built at WPI'],
+      techChips:['Strict CSP (Zero Inline)','stevenhainley/tap','SHA-256 Verified Releases','CodeRabbit Review'],
+      stack:'shindustries.co · Homebrew Tap · Cloudflare Strict CSP · GitHub Actions CI',
+      brew:'brew tap stevenhainley/tap',
+      techPoints:[
+        '<b>End-to-End Product Delivery:</b> Owns everything from C++20/PyObjC daemons and hardware benchmark harnesses to Homebrew packaging, interactive WebGL/ASCII product demos, and plain-English threat documentation.',
+        '<b>Security-First Release Pipeline:</b> Enforces strict Content-Security-Policy headers, SHA-256 artifact checksums, secret-isolated workflows, and CodeRabbit static analysis before public releases.'
+      ],
+      links:[
+        ['Visit shindustries.co','https://shindustries.co/',true],
+        ['View Homebrew Tap','https://github.com/stevenhainley/homebrew-tap',false]
+      ]
+    },
+    {
+      id:'wireview',
+      title:'WireView',
+      kind:'Network Safety Audit',
+      techKind:'C++17 · libpcap · ASan',
+      plainKicker:'Memory-Safe Packet Inspector',
+      techKicker:'C++17 · libpcap · 7 Protocol & Memory Defects Patched',
+      plainDesc:'Tools that inspect raw internet traffic often crash or misread data when someone sends a malformed packet. I audited a C++ network analyzer and fixed seven subtle bugs so it reads every packet safely without leaking memory.',
+      techDesc:'Audited and patched 7 memory-safety and wire-parsing vulnerabilities in a C++17 offline PCAP analyzer dissecting Ethernet, ARP, variable-length IPv4, and UDP—verified packet-for-packet against Wireshark and clean under ASan, UBSan, and LSan.',
+      plainChips:['7 Bugs Fixed','Crash-Proof Parsing','Zero Memory Leaks','Verified Against Wireshark'],
+      techChips:['Bounded std::memcpy','caplen Over-Read Guards','Variable IPv4 IHL * 4','0 ASan/UBSan/LSan Errors'],
+      stack:'C++17 · libpcap · AddressSanitizer · UndefinedBehaviorSanitizer · Wireshark',
+      techPoints:[
+        '<b>Eliminated Undefined Behavior &amp; Over-Reads:</b> Replaced unaligned struct pointer casts with bounded <code>std::memcpy</code> reads and added strict <code>hdr-&gt;caplen</code> truncation checks across L2–L4 headers.',
+        '<b>Protocol Accuracy Fixes:</b> Computed dynamic IPv4 header offsets via <code>IHL * 4</code>, fixed missing <code>ntohs()/ntohl()</code> endianness conversions, filtered non-ARP frames from the ARP map, and validated <code>DLT_EN10MB</code> link types.'
+      ],
+      links:[
+        ['Read Case Study on Resume','assets/Steven-Hainley-Resume.pdf',true],
+        ['GitHub Profile','https://github.com/stevenhainley',false]
+      ]
+    },
+    {
+      id:'tcpserver',
+      title:'Concurrent TCP Server',
+      kind:'Fast Linux Server',
+      techKind:'C · POSIX · 4 ms Latency',
+      plainKicker:'High-Speed Network Engineering',
+      techKicker:'C · POSIX Sockets · pthreads · Valgrind Clean (28/28 Tests)',
+      plainDesc:'If one slow or frozen phone connects to a basic server, everyone else waiting in line gets stuck behind it. We re-engineered a Linux C server so slow connections never stall fast ones—cutting wait times from 9 seconds down to 4 milliseconds.',
+      techDesc:'Co-built a multi-threaded POSIX sockets server in C (WPI CS 3516) engineered to handle adversarial slow clients, fragmented TCP streams, and untrusted binary QR payloads with per-IP rate limiting and isolated child decoders.',
+      plainChips:['9 Seconds Down to 4 ms','28 of 28 Tests Passing','Handles Slow Connections','Zero Memory Leaks'],
+      techChips:['9,001 ms to 4 ms p99','0x51525031 Binary Framing','fork/execv Sandbox','Valgrind Clean'],
+      stack:'C · POSIX Sockets · pthreads · fork/execv · Valgrind · tcpdump',
+      techPoints:[
+        '<b>Stream Framing &amp; Reassembly:</b> Designed a binary wire protocol (<code>0x51525031</code> magic, version, type, big-endian length) with <code>EINTR</code>-safe loops reassembling arbitrary TCP segment splits up to a strict <code>1 MiB</code> ceiling.',
+        '<b>Concurrency &amp; Isolation:</b> Combined <code>pthreads</code> worker concurrency with mutex-guarded per-IP sliding-window rate limiting and <code>fork/execv</code> process isolation for ZXing payload decoding.'
+      ],
+      links:[
+        ['Read Case Study on Resume','assets/Steven-Hainley-Resume.pdf',true],
+        ['GitHub Profile','https://github.com/stevenhainley',false]
+      ]
+    },
+    {
+      id:'badusb',
+      title:'BadUSB Key',
+      kind:'Hardware Prototype',
+      techKind:'Pico W · USB HID',
+      plainKicker:'$6 Hardware Experiment',
+      techKicker:'Raspberry Pi Pico W · CircuitPython · Composite USB HID',
+      plainDesc:'To understand how fake USB cables work in the real world, I programmed and cased a $6 microcontroller that plugs into a laptop (with permission) and types out my resume—the exact experiment that inspired me to build DuckyGuard to stop it.',
+      techDesc:'Programmed and enclosed a Raspberry Pi Pico W enumerating as a composite USB HID keyboard with tuned macOS Spotlight and Windows Run payloads plus a flash-filesystem hardware safety lock—featured in The Cyber Seal Report.',
+      plainChips:['Custom Acrylic Case','Mac & Windows Demo','Built-In Safety Switch','Inspired DuckyGuard'],
+      techChips:['Raspberry Pi Pico W','CircuitPython HID','Hardware Edit Safety Lock','Featured in Cyber Seal Report'],
+      stack:'Raspberry Pi Pico W · CircuitPython · Adafruit HID',
+      techPoints:[
+        '<b>Cross-Platform HID Payloads:</b> Tuned platform-specific keystroke cadences for macOS Spotlight/Terminal and Windows Run dialogs.',
+        '<b>Hardware Safety Lock:</b> Checks for a local safety pin file on flash storage before arming so plugging it into my own development machine never triggers keystrokes accidentally.'
+      ],
+      links:[
+        ['View Hardware Project on GitHub','https://github.com/stevenhainley/Steves-LinkedIn-BadUSB',true]
+      ]
+    },
+    {
+      id:'homelab',
+      title:'Home Server',
+      kind:'Private Home Lab',
+      techKind:'Proxmox · WireGuard',
+      plainKicker:'Self-Hosted Linux Lab',
+      techKicker:'Proxmox VE · Docker · Tailscale WireGuard · 0 Exposed WAN Ports',
+      plainDesc:'A quiet Linux server at home where I test my security apps, block ads and trackers across my home Wi-Fi, and access my files securely from campus without opening a single public port to the internet.',
+      techDesc:'Self-hosted Proxmox VE and Docker lab environment behind Pi-hole DNS sinkholing, Tailscale WireGuard mesh ACLs (zero exposed router WAN ports), and Uptime Kuma telemetry for testing packet dissectors and SIEM rules.',
+      plainChips:['Zero Public Ports Open','Home-Wide Tracker Blocker','Encrypted Campus Access','24/7 Health Monitoring'],
+      techChips:['0 Exposed WAN Ports','Proxmox VE + Docker','Tailscale WireGuard Mesh','Pi-hole DNS Sinkhole'],
+      stack:'Proxmox VE · Debian/Ubuntu Linux · Docker · Tailscale · Pi-hole · Uptime Kuma',
+      techPoints:[
+        '<b>Isolated Security Sandboxes:</b> Spins up disposable Linux VMs and containers to test C/C++ socket daemons, synthetic PCAP replays, and Wazuh/OCSF detection pipelines.',
+        '<b>Zero-Trust Remote Access:</b> Every service and SSH session stays dark to the public internet behind authenticated WireGuard mesh routing.'
+      ],
+      links:[
+        ['Explore GitHub Profile','https://github.com/stevenhainley',true]
+      ]
+    },
+    {
+      id:'archive',
+      title:'Writing & Hardware Mods',
+      kind:'Book & Custom Builds',
+      techKind:'WPI Pressbooks · DualSense',
+      plainKicker:'Published Research & Hardware Craft',
+      techKicker:'Climate Lessons Vol. 2 · Custom OLED DualSense · Glim PWA',
+      plainDesc:'Beyond security tools: three published textbook chapters co-authored at WPI, a custom-modded PS5 controller built from a full ribbon-cable teardown, and an interactive missed-call text prototype for local trades.',
+      techDesc:'Co-authored three peer-reviewed chapters in Climate Lessons: Volume 2 (WPI Pressbooks, 2026), performed a full DualSense hardware teardown installing an OLED remap module and mechanical triggers, and built the Glim Expo/Twilio prototype.',
+      plainChips:['3 Published Book Chapters','Custom OLED PS5 Controller','Interactive Trade App Concept'],
+      techChips:['WPI Pressbooks (2026)','OLED + Back-Paddle Mod','Expo PWA + Python Prototype'],
+      stack:'Primary Research & Writing · Electronics Teardown · Expo / React Native',
+      techPoints:[
+        '<b>Climate Lessons: Volume 2 (2026):</b> Co-wrote three chapters backed by expert interviews and a WPI campus survey on U.S. climate-policy perception.',
+        '<b>Hardware &amp; Product Prototypes:</b> Full DualSense motherboard/ribbon-cable mod alongside Glim, an archived missed-call SMS responder with a live browser simulator.'
+      ],
+      links:[
+        ['Read Climate Lessons Vol. 2','https://pressbooks.pub/climatelessonsvol2/',true],
+        ['Try Glim Concept Demo','https://shindustries.co/glim/',false]
+      ]
     }
-    logLine(`Command not found: "${cmd}". Type "help" for available commands.`,'err');
-  }
-}
+  ];
 
-if(cliForm&&cliIn){
-  cliForm.addEventListener('submit',e=>{
-    e.preventDefault();const v=cliIn.value;cliIn.value='';execCli(v);
+  let activeId='frameeagle';
+  let mountedMedia=null;
+
+  function renderIndex(){
+    const tech=isTechMode();
+    indexEl.innerHTML=PROJECTS.map(p=>{
+      const on=p.id===activeId;
+      return `<button type="button" class="work-row" role="tab" data-id="${p.id}" aria-selected="${on}" tabindex="${on?0:-1}">
+        <span class="work-row-main"><span class="work-pip" aria-hidden="true"></span><span class="work-title">${p.title}</span></span>
+        <span class="work-kind">${tech?p.techKind:p.kind}</span>
+      </button>`;
+    }).join('');
+  }
+
+  function unmountMedia(){
+    if(!mountedMedia)return;
+    if(mountedMedia.dataset.for==='badusb')uClear();
+    const v=mountedMedia.querySelector('video');if(v)v.pause();
+    store.appendChild(mountedMedia);
+    mountedMedia=null;
+  }
+
+  function mountMedia(id){
+    const m=store.querySelector(`[data-for="${id}"]`),slot=stageEl.querySelector('.stage-visual');
+    if(!m||!slot)return false;
+    m.querySelectorAll('[data-srcset]').forEach(e=>{e.setAttribute('srcset',e.dataset.srcset);e.removeAttribute('data-srcset');});
+    m.querySelectorAll('[data-src]').forEach(e=>{e.setAttribute('src',e.dataset.src);e.removeAttribute('data-src');});
+    m.querySelectorAll('[data-poster]').forEach(e=>{e.setAttribute('poster',e.dataset.poster);e.removeAttribute('data-poster');});
+    slot.innerHTML='';
+    slot.appendChild(m);
+    mountedMedia=m;
+    const v=m.querySelector('video');
+    if(v){if(!v.dataset.ld){v.load();v.dataset.ld='1';}if(!reduce){const pl=v.play();if(pl)pl.catch(()=>{});}}
+    if(id==='badusb'){if(reduce)uStatic();else setTimeout(uRun,80);}
+    return true;
+  }
+
+  function selectProject(id,opts){
+    const o=opts||{};
+    const proj=PROJECTS.find(x=>x.id===id)||PROJECTS[0];
+    activeId=proj.id;
+    const tech=isTechMode();
+
+    renderIndex();
+    if(o.focusTab){
+      const activeBtn=indexEl.querySelector(`[data-id="${proj.id}"]`);
+      if(activeBtn)activeBtn.focus({preventScroll:true});
+    }
+
+    unmountMedia();
+    const chips=(tech?proj.techChips:proj.plainChips).map(c=>`<span class="stage-chip">${c}</span>`).join('');
+    const svgArt=STAGE_SVGS[proj.id]||'';
+
+    stageEl.innerHTML=`
+      <div class="stage-visual">${svgArt}</div>
+      <div class="stage-body">
+        <div class="stage-kicker">${tech?proj.techKicker:proj.plainKicker}</div>
+        <h3>${proj.title}</h3>
+        <p class="stage-desc">${tech?proj.techDesc:proj.plainDesc}</p>
+        <div class="stage-highlights">${chips}</div>
+        <div class="stage-actions">
+          ${proj.links.map(([lbl,href,pri])=>`<a class="stage-btn ${pri?'':'alt'}" href="${href}" ${href.startsWith('http')?'target="_blank" rel="noopener noreferrer"':''}>${lbl}</a>`).join('')}
+        </div>
+        <details class="tech-drawer" ${tech?'open':''}>
+          <summary>Technical &amp; Recruiter Specs</summary>
+          <div class="tech-drawer-in">
+            <div class="tech-stack-line">${proj.stack}</div>
+            ${proj.brew?`<div class="tech-brew"><code>${proj.brew}</code><button type="button" data-copy-brew="${proj.brew}">Copy</button></div>`:''}
+            <ul class="tech-points">${proj.techPoints.map(li=>`<li>${li}</li>`).join('')}</ul>
+            ${proj.term?`<pre class="tech-term">${proj.term}</pre>`:''}
+            ${proj.note?`<div class="tech-note">${proj.note}</div>`:''}
+          </div>
+        </details>
+      </div>
+    `;
+
+    // Mount rich visual media if available (BadUSB interactive laptop, Homelab photo, Archive triptych, or DuckyGuard screenshots in tech mode / directly)
+    if(proj.id==='badusb'||proj.id==='homelab'||proj.id==='archive'||proj.id==='duckyguard'){
+      mountMedia(proj.id);
+    }
+
+    if(o.updateHash){
+      try{history.replaceState(null,'',window.location.pathname+window.location.search+'#'+proj.id);}catch(e){}
+    }
+  }
+
+  window.__refreshStage=()=>selectProject(activeId,{updateHash:false});
+
+  indexEl.addEventListener('click',e=>{
+    const row=e.target.closest('.work-row');
+    if(row)selectProject(row.dataset.id,{updateHash:true});
   });
-  cliIn.addEventListener('keydown',e=>{
-    if(e.key==='ArrowUp'&&hist.length){e.preventDefault();hi=Math.max(0,hi-1);cliIn.value=hist[hi];}
-    else if(e.key==='ArrowDown'&&hist.length){e.preventDefault();hi=Math.min(hist.length,hi+1);cliIn.value=hi<hist.length?hist[hi]:'';}
-    else if(e.key==='Escape'&&cliIn.value){e.preventDefault();cliIn.value='';}
-    else if(e.key==='Tab'){
-      const v=cliIn.value.toLowerCase();
-      const pfx=['inspect ','load ','open '].find(p=>v.startsWith(p));
-      if(pfx){
-        const frag=v.slice(pfx.length).trim();
-        const match=PROJECTS.find(x=>x.id.startsWith(frag));
-        if(match){e.preventDefault();cliIn.value='inspect '+match.id;}
+
+  if(!coarse){
+    let hoverTimer=0;
+    indexEl.addEventListener('pointerover',e=>{
+      if(e.pointerType!=='mouse')return;
+      const row=e.target.closest('.work-row');
+      if(!row||row.dataset.id===activeId)return;
+      clearTimeout(hoverTimer);
+      hoverTimer=setTimeout(()=>selectProject(row.dataset.id,{updateHash:false}),90);
+    });
+    indexEl.addEventListener('pointerleave',()=>clearTimeout(hoverTimer));
+  }
+
+  indexEl.addEventListener('keydown',e=>{
+    const rows=[...indexEl.querySelectorAll('.work-row')];
+    const idx=rows.indexOf(document.activeElement);
+    if(idx<0)return;
+    let nxt=null;
+    if(e.key==='ArrowDown'||e.key==='ArrowRight')nxt=(idx+1)%rows.length;
+    else if(e.key==='ArrowUp'||e.key==='ArrowLeft')nxt=(idx-1+rows.length)%rows.length;
+    else if(e.key==='Home')nxt=0;
+    else if(e.key==='End')nxt=rows.length-1;
+    if(nxt!==null){e.preventDefault();selectProject(rows[nxt].dataset.id,{focusTab:true,updateHash:true});}
+  });
+
+  stageEl.addEventListener('click',async e=>{
+    const brewBtn=e.target.closest('[data-copy-brew]');
+    if(brewBtn){
+      if(await copyText(brewBtn.dataset.copyBrew)){
+        brewBtn.textContent='Copied';
+        setTimeout(()=>{brewBtn.textContent='Copy';},1800);
       }
     }
   });
-  document.querySelectorAll('.cli-pill').forEach(p=>p.addEventListener('click',()=>execCli(p.dataset.cmd||'')));
-}
 
-// Initial deep-link or flagship load
-const initHash=(location.hash||'').slice(1).toLowerCase();
-const hashProj=PROJECTS.find(x=>x.id===initHash);
-selectProject(hashProj?hashProj.id:'frameeagle',{updateHash:false});
-if(hashProj){
-  setTimeout(()=>{const s=$('select');if(s)s.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});},120);
-}
-})();
+  const initHash=(location.hash||'').slice(1).toLowerCase();
+  const hashProj=PROJECTS.find(x=>x.id===initHash);
+  setViewMode(isTechMode()?'tech':'plain',false);
+  selectProject(hashProj?hashProj.id:'frameeagle',{updateHash:false});
+  if(hashProj){
+    setTimeout(()=>{const s=document.getElementById('select');if(s)s.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});},120);
+  }
 })();
 
-// Hero name: weighted magnetic metallic letter reaction
+// Hero name: weighted magnetic letter reaction
 (function(){
 const h=document.getElementById('name');if(!h)return;
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;if(RM)return;
@@ -2126,10 +1543,10 @@ const chs=[];
   }else if(n.nodeType===1&&n.tagName!=='BR'){split(n);}
 });})(h);
 const cs=getComputedStyle(h),num=(v,d)=>{const x=parseFloat(cs.getPropertyValue(v));return isNaN(x)?d:x;};
-let R=num('--mag-radius',185),PUSH=num('--mag-push',18),STR=num('--mag-stretch',.10);
+let R=num('--mag-radius',185),PUSH=num('--mag-push',16),STR=num('--mag-stretch',.09);
 let px=null,py=null,raf=0;
 function measure(){
-  R=num('--mag-radius',185);PUSH=num('--mag-push',18);STR=num('--mag-stretch',.10);
+  R=num('--mag-radius',185);PUSH=num('--mag-push',16);STR=num('--mag-stretch',.09);
   if(innerWidth<600){R*=.65;PUSH*=.6;}
   chs.forEach(c=>{const r=c.el.getBoundingClientRect();c.cx=r.left+r.width/2+scrollX-c.x;c.cy=r.top+r.height/2+scrollY-c.y;});
 }
@@ -2157,6 +1574,7 @@ addEventListener('scroll',()=>{if(px!==null)kick();},{passive:true});
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(measure,150);});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measure);
 measure();
+})();
 })();
 </script>
 </body>
